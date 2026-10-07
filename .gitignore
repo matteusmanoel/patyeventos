@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env*
+!.env.example
+.dev.vars*
+.wrangler/
+.supabase/
+supabase/.temp/
+backups/
+test-results/
+playwright-report/
+.DS_Store
+*.local
+*.tsbuildinfo
+*.docx
+*.pdf

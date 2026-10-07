@@ -1,0 +1,3020 @@
+{
+  "excluded": [
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y72.1",
+      "reason": "Registro financeiro ou preço negativo; não importar como item.",
+      "source": {
+        "file": "Itens_1786897637163.pdf",
+        "page": 5,
+        "top": 72.1,
+        "description": "madeiras e instalação",
+        "raw_unit": "",
+        "price": "-150,00"
+      }
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y162.1",
+      "reason": "Registro financeiro ou preço negativo; não importar como item.",
+      "source": {
+        "file": "Itens_1786897637163.pdf",
+        "page": 6,
+        "top": 162.1,
+        "description": "muro inglês de tecido para revestimento da treliça",
+        "raw_unit": "3 de 4.5x1.5cm",
+        "price": "-80,00"
+      }
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y327.1",
+      "reason": "Registro financeiro ou preço negativo; não importar como item.",
+      "source": {
+        "file": "Itens_1786897637163.pdf",
+        "page": 6,
+        "top": 327.1,
+        "description": "pago hoje",
+        "raw_unit": "",
+        "price": "-2.000,00"
+      }
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y417.1",
+      "reason": "Registro financeiro ou preço negativo; não importar como item.",
+      "source": {
+        "file": "Itens_1786897637163.pdf",
+        "page": 9,
+        "top": 417.1,
+        "description": "valor devedor do último evento",
+        "raw_unit": "",
+        "price": "1.650,00"
+      }
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y432.1",
+      "reason": "Registro financeiro ou preço negativo; não importar como item.",
+      "source": {
+        "file": "Itens_1786897637163.pdf",
+        "page": 9,
+        "top": 432.1,
+        "description": "valor já pago",
+        "raw_unit": "",
+        "price": "-1.900,00"
+      }
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y447.1",
+      "reason": "Registro financeiro ou preço negativo; não importar como item.",
+      "source": {
+        "file": "Itens_1786897637163.pdf",
+        "page": 9,
+        "top": 447.1,
+        "description": "valor locação passada",
+        "raw_unit": "",
+        "price": "418,00"
+      }
+    }
+  ],
+  "review": [
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y179.3",
+      "name": "01 vaso com arranjo para balcão",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Quantidade embutida na descrição: confirmar nome"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y194.3",
+      "name": "Anel de acrílico para guardanapos",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y209.3",
+      "name": "Aparador bombe",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y224.3",
+      "name": "Aparador de espelho",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y239.3",
+      "name": "Aparador gavetinha",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y254.3",
+      "name": "Aparador imperial",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y269.3",
+      "name": "Aparador imperial",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y284.3",
+      "name": "Aparador moldura dourada com tampo de espelho",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y314.3",
+      "name": "Aparador rústico",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y329.3",
+      "name": "Aparador rústico claro",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y344.3",
+      "name": "Aparador rústico detalhe dourado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y374.3",
+      "name": "Aparador rústico gaveta",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y389.3",
+      "name": "Aparadores provençal branco",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y464.3",
+      "name": "Arco 1,5 com galhos e flores desidratadas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y479.3",
+      "name": "Arco com flores pronto",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y494.3",
+      "name": "Arco de balões",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y509.3",
+      "name": "Arco de galhos brancos",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y524.3",
+      "name": "Arco de galhos rústico",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y539.3",
+      "name": "Arco de galhos tuaticos",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y554.3",
+      "name": "Arco redondo de ferro g",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y584.3",
+      "name": "Arco redondo de ferro",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y614.3",
+      "name": "Armário branco",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y629.3",
+      "name": "Armário dourado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y644.3",
+      "name": "Armário rústico",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y659.3",
+      "name": "Arranjo de flores permanentes",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y674.3",
+      "name": "Arranjo de flores permanentes 2m",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y689.3",
+      "name": "Arranjos artificiais",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y704.3",
+      "name": "Arranjos artificiais de mesa",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y719.3",
+      "name": "Arranjos artificial",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y734.3",
+      "name": "Arranjos artificial de mesa",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y749.3",
+      "name": "Arranjos com estrutura metal",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y764.3",
+      "name": "Arranjos de metro",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y779.3",
+      "name": "Arranjos mistos",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y794.3",
+      "name": "Arranjos naturais",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p1:y809.3",
+      "name": "Balanço com flores",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y42.1",
+      "name": "Balanço redondo",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y57.1",
+      "name": "Balão coração metalizado",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y72.1",
+      "name": "Bancos rústicos",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y87.1",
+      "name": "Bandeja para doces",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y102.1",
+      "name": "Bandejas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y117.1",
+      "name": "Bandejas de madeira",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y132.1",
+      "name": "Banner castelo",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y147.1",
+      "name": "Banquetas de ferro com braço",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y162.1",
+      "name": "Banquetas para bistrôs",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y177.1",
+      "name": "Banquetas para bistrôs",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y192.1",
+      "name": "Banquinho branco infantil",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y207.1",
+      "name": "Banquinho redondo tiffany",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y222.1",
+      "name": "Banquinho rústico infantil",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y237.1",
+      "name": "Banqueta de ferro",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y252.1",
+      "name": "Baú branco",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y267.1",
+      "name": "Baú rústico",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y282.1",
+      "name": "Bicicleta com flores",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y297.1",
+      "name": "Bloco mesa de centro",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y312.1",
+      "name": "Bolo falso",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y327.1",
+      "name": "Cachepôs branco com buchinhos",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y342.1",
+      "name": "Cachepôs branco com buchinhos medio",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y357.1",
+      "name": "Cachepôs brancos quadrados",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y372.1",
+      "name": "Cachepôs rústicos quadrado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y387.1",
+      "name": "Cachepôs rústicos quadrado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y402.1",
+      "name": "Cadeira dior dourada",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y417.1",
+      "name": "Cadeira luis 15 com braço",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y432.1",
+      "name": "Cadeira luis 15 sem braço",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y447.1",
+      "name": "Cadeira pétala",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y462.1",
+      "name": "Cadeira vime redonda",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y477.1",
+      "name": "Cadeiras de madeira",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y492.1",
+      "name": "Cadeiras de plástico sem braço",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y507.1",
+      "name": "Cadeiras encosto de palha",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y522.1",
+      "name": "Cadeiras tiffany douradas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y537.1",
+      "name": "Canhões de luz",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y552.1",
+      "name": "Capas de cadeiras",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y567.1",
+      "name": "Carpete debaixo da mesa, passarela, hall",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y582.1",
+      "name": "Carpete duplo",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y597.1",
+      "name": "Centro de mesa desidratado",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y612.1",
+      "name": "Centro de mesa solitário com flores",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y627.1",
+      "name": "Cenário externo com led e tapete",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y642.1",
+      "name": "Cenário luxo completo",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y657.1",
+      "name": "Cenário para fotos completo",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y672.1",
+      "name": "Cenário para fotos completo, folhagens e led",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y702.1",
+      "name": "Cenário principal com mesas e arranjos",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y717.1",
+      "name": "Cenário rústico junino ( segundo inspiração)",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y732.1",
+      "name": "Cenários para casamento",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y747.1",
+      "name": "Cestos de palha",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y762.1",
+      "name": "Chorão para estrutura",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y777.1",
+      "name": "Cilindro grande",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y792.1",
+      "name": "Coluna alta para painel",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p2:y807.1",
+      "name": "Coluna alta para painel",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y42.1",
+      "name": "Coluna romana",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y57.1",
+      "name": "Colunas altas para portas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y72.1",
+      "name": "Colunas de balões para teto",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y87.1",
+      "name": "Colunas para painel",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y102.1",
+      "name": "Conjunto chesterfield",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y117.1",
+      "name": "Conjunto sofá chesterfield",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y132.1",
+      "name": "Cortina de led",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y147.1",
+      "name": "Cômoda amarela gavetas",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y162.1",
+      "name": "Cômoda azul gavetinha",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y177.1",
+      "name": "Cômoda branca",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y192.1",
+      "name": "Cômoda branca gavetinha",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y207.1",
+      "name": "Cômoda branca longa",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y237.1",
+      "name": "Cômoda rosa gavetinha",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y252.1",
+      "name": "Cômoda vermelha lateral",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y267.1",
+      "name": "Divã bege",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y282.1",
+      "name": "Divã bege sem encosto",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y297.1",
+      "name": "Divã de ferro com braço",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y312.1",
+      "name": "Duo de mesa ripada",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y357.1",
+      "name": "Escadinha rústica",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y372.1",
+      "name": "Espelho boas vindas",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y387.1",
+      "name": "Espelho imperial",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y402.1",
+      "name": "Espelho imperial g",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y417.1",
+      "name": "Espelho imperial oval",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y432.1",
+      "name": "Espelho imperial xg",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y447.1",
+      "name": "Estrutura para frente da mesa",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y462.1",
+      "name": "Estrutura para lustre",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y477.1",
+      "name": "Estrutura para lustre revestida",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y492.1",
+      "name": "Estrutura para painel",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y507.1",
+      "name": "Faixa de tecido",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y522.1",
+      "name": "Faixa de tecido jacar",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y537.1",
+      "name": "Faixa de tecido verde",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y552.1",
+      "name": "Faixa de tecido vermelho",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y567.1",
+      "name": "Faixa de tecido vual",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y582.1",
+      "name": "Fechamento de parede",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y597.1",
+      "name": "Fechamento de parede cozinha",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y612.1",
+      "name": "Fechamento de parede de dentro da entrada",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y627.1",
+      "name": "Fechamento de parede do fundo",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y642.1",
+      "name": "Fechamento de parede em todo salão",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y657.1",
+      "name": "Fechamento de parede hall de entrada",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y672.1",
+      "name": "Fechamento de parede no gil",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y687.1",
+      "name": "Fechamento de parede no imperium",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y702.1",
+      "name": "Fechamento de parede preto +-17m",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y717.1",
+      "name": "Fechamento de parede preto 23m",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y732.1",
+      "name": "Fechamento de parede preto 4.5",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y747.1",
+      "name": "Fechamento em tecidos pretos",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y762.1",
+      "name": "Fechamento no hall de entrada",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y777.1",
+      "name": "Fechamento total em tecidos",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y792.1",
+      "name": "Fechamento total em tecidos, e colunas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p3:y807.1",
+      "name": "Flor buquê mini cerejeiras",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y42.1",
+      "name": "Flor buquê rosinha",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y57.1",
+      "name": "Flor cerejeira",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y72.1",
+      "name": "Flor de cerejeira mini",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y87.1",
+      "name": "Flor de ficus",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y102.1",
+      "name": "Flor hortência individual",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y117.1",
+      "name": "Flor pendente lilas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y132.1",
+      "name": "Flores soltas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y177.1",
+      "name": "Frete e montagem e desmontagem",
+      "flags": [
+        "Preço de serviço muito baixo: confirmar antes de cobrar"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y207.1",
+      "name": "Frete, montagens, colunas 06 extra",
+      "flags": [
+        "Preço de serviço muito baixo: confirmar antes de cobrar"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y222.1",
+      "name": "Guardanapo",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y237.1",
+      "name": "Guardanapos coloridos",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y252.1",
+      "name": "Guardanapos coloridos",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y267.1",
+      "name": "Guardanapos coloridos( azul)",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y282.1",
+      "name": "Guardanapos de tecido",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y297.1",
+      "name": "Guardanapos de tecido vermelho",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y312.1",
+      "name": "Hall de entrada",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y327.1",
+      "name": "Incluí montagem e desmontagem",
+      "flags": [
+        "Preço de serviço muito baixo: confirmar antes de cobrar"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y372.1",
+      "name": "Jacar branco no painel",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y387.1",
+      "name": "Jacar para painel",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y402.1",
+      "name": "Janela de ferro",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y417.1",
+      "name": "Kit 06 mesas de ferro dourada",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y432.1",
+      "name": "Lanterna rústica",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y447.1",
+      "name": "Lounge com 4 poltronas tapete e mesa de centro",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y462.1",
+      "name": "Letra para painel",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y477.1",
+      "name": "Letreiro love iluminado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y492.1",
+      "name": "Letreiro neon led",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y522.1",
+      "name": "Lounge sofás chesterfield completo",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y537.1",
+      "name": "Love para escadinha",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y552.1",
+      "name": "Luminárias grandes",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y567.1",
+      "name": "Luminárias japonesa",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y582.1",
+      "name": "Luminárias pequenas",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y597.1",
+      "name": "Lustre 12 braços",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y612.1",
+      "name": "Lustre 8 braço",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y627.1",
+      "name": "Lustre bolo suspenso mod 01",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y642.1",
+      "name": "Lustre bolo suspenso sem luz",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y657.1",
+      "name": "Lustre cascata",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y672.1",
+      "name": "Lustre chuveirão",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y687.1",
+      "name": "Lustre de ferro",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y702.1",
+      "name": "Lustre do bolo",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y717.1",
+      "name": "Lustre imperial prata",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y732.1",
+      "name": "Lustre imperial prata gg",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y747.1",
+      "name": "Lustre lívia",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y762.1",
+      "name": "Lustre par ao hall ou na entrada dos formandos",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y777.1",
+      "name": "Lustre para o hall ou na entrada dos formandos",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y792.1",
+      "name": "Lustre patrícia",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p4:y807.1",
+      "name": "Lustre pendente para ambiente",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y42.1",
+      "name": "Lustres chuveirão instalado",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y57.1",
+      "name": "Lustres pendentes",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y87.1",
+      "name": "Malha azul",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y102.1",
+      "name": "Malha bege",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y132.1",
+      "name": "Malha bege imperium",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y147.1",
+      "name": "Malha preta",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y162.1",
+      "name": "Malha preta com estrutura",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y177.1",
+      "name": "Malha tensionadas colorida",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y192.1",
+      "name": "Malhas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y207.1",
+      "name": "Mesa apoio lateral",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y222.1",
+      "name": "Mesa bistrô",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y237.1",
+      "name": "Mesa bistrô com 03 banquetas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y252.1",
+      "name": "Mesa branca",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y282.1",
+      "name": "Mesa de acrílico redonda com flores em baixo",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y297.1",
+      "name": "Mesa de centro dourada pq",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y312.1",
+      "name": "Mesa de centro encapada",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y327.1",
+      "name": "Mesa de ferro grande",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y342.1",
+      "name": "Mesa de ferro redonda",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y357.1",
+      "name": "Mesa dos noivos",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y372.1",
+      "name": "Mesa imperador",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y387.1",
+      "name": "Mesa imperial",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y402.1",
+      "name": "Mesa imperial 01 metro",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y417.1",
+      "name": "Mesa imperial media",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y447.1",
+      "name": "Mesa imperial redonda",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y462.1",
+      "name": "Mesa moldura dourada com tampo espelhado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y492.1",
+      "name": "Mesa oval",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y507.1",
+      "name": "Mesa para chopp",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y522.1",
+      "name": "Mesa partida 3.60",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y537.1",
+      "name": "Mesa quadrada de centro",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y552.1",
+      "name": "Mesa redonda branca",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y582.1",
+      "name": "Mesa redonda rústica",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y612.1",
+      "name": "Mesa rústica",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y642.1",
+      "name": "Mesa rústica baixa",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y657.1",
+      "name": "Mesa rústica detalhes dourado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y687.1",
+      "name": "Mesa rústica gavetas",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y717.1",
+      "name": "Mesa rústica oval",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y732.1",
+      "name": "Mesas com toalhas, e arranjos e 08 cadeiras tiffany",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y747.1",
+      "name": "Mesas de espelho",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y762.1",
+      "name": "Mesinha bombe de vime",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y777.1",
+      "name": "Mini banquinho amarelo",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y792.1",
+      "name": "Mini banquinho de pelinho rosa",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p5:y807.1",
+      "name": "Mini banquinho rústico",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y42.1",
+      "name": "Montagem e desmontagem",
+      "flags": [
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y57.1",
+      "name": "Montagem e desmontagem",
+      "flags": [
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y87.1",
+      "name": "Mosquitinhos artificiais",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y102.1",
+      "name": "Muro inglês 6m",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y132.1",
+      "name": "Muro inglês de tecido",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y192.1",
+      "name": "Muro inglês em chapa",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y222.1",
+      "name": "Namoradeira de ferro",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y237.1",
+      "name": "Número 01 iluminado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y252.1",
+      "name": "Número 15 iluminado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y267.1",
+      "name": "Número 15 iluminado led",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y282.1",
+      "name": "Número 15 mdf com lâmpadas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y297.1",
+      "name": "Número 15 mdf com lâmpadas venda",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Confirmar se é locação, venda ou reposição"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y312.1",
+      "name": "Número 5 iluminado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y342.1",
+      "name": "Painel 4.5m montado",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y357.1",
+      "name": "Painel 4m montado",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y372.1",
+      "name": "Painel 6m montado",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y387.1",
+      "name": "Painel 8m montado",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y402.1",
+      "name": "Painel 8m montado bege com vual",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y417.1",
+      "name": "Painel 8m montado jacar bege com vual",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y432.1",
+      "name": "Painel com flores no hall",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y447.1",
+      "name": "Painel de paletes",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y462.1",
+      "name": "Painel muro inglês",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y477.1",
+      "name": "Painel redondo flores",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y492.1",
+      "name": "Painel redondo tampo 1.40",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y507.1",
+      "name": "Painel redondo tik tok",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y522.1",
+      "name": "Palco",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y537.1",
+      "name": "Par de mesa redonda ripada",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y567.1",
+      "name": "Par de mesa ripada",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y582.1",
+      "name": "Passarela",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y597.1",
+      "name": "Passarela bege",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y612.1",
+      "name": "Passarela de madeira 9m",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y627.1",
+      "name": "Passarela musgo",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y642.1",
+      "name": "Passarela pink",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y657.1",
+      "name": "Passarela rose",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y672.1",
+      "name": "Passarela roxa",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y687.1",
+      "name": "Passarela verde",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y702.1",
+      "name": "Passarela vermelha",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y717.1",
+      "name": "Pedestal para centro de mesa",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y732.1",
+      "name": "Pendente de filamento",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y747.1",
+      "name": "Pendente de filamento com luminárias",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y762.1",
+      "name": "Pendente de filamento com lâmpadas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y777.1",
+      "name": "Pergolado branco",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y792.1",
+      "name": "Pergolado rústico",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p6:y807.1",
+      "name": "Placa bem vindos rústica",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y42.1",
+      "name": "Poltrona bege com braço",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y57.1",
+      "name": "Poltrona bege sem braço",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y72.1",
+      "name": "Poltrona branca com braço",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y87.1",
+      "name": "Poltrona chesterfield",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y102.1",
+      "name": "Poltrona dupla bege",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y117.1",
+      "name": "Poltrona dupla branca com braço",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y132.1",
+      "name": "Poltrona dupla preta com braço",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y147.1",
+      "name": "Poltrona imperial",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y162.1",
+      "name": "Poltrona mirian",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y177.1",
+      "name": "Poltrona preta",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y192.1",
+      "name": "Poltrona preta",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y207.1",
+      "name": "Poltrona preta pé palito com braço",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y222.1",
+      "name": "Poltrona preta com braço pé cromado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y237.1",
+      "name": "Poltrona preta sem braço",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y252.1",
+      "name": "Poltrona pé palito com braço",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y267.1",
+      "name": "Poltrona pé palito preta",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y282.1",
+      "name": "Poltrona pé palito preta com braço",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y297.1",
+      "name": "Porta",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y327.1",
+      "name": "Porta rústica",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y357.1",
+      "name": "Porta rústica",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y387.1",
+      "name": "Porta rústica com entrega",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y417.1",
+      "name": "Portal de entrada junino arraia",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y432.1",
+      "name": "Portal de madeira",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y447.1",
+      "name": "Portal de madeira branco",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y462.1",
+      "name": "Portal de madeira com arranjo seco",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y477.1",
+      "name": "Pufes pretos",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y492.1",
+      "name": "Pufes pretos",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y507.1",
+      "name": "Pufes pretos duplos",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y522.1",
+      "name": "Pufes retrô marrom",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y537.1",
+      "name": "Pés para tampo do buffet",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y552.1",
+      "name": "Pés para tampão",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y567.1",
+      "name": "Pétalas de rosa vermelha artificial",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y582.1",
+      "name": "Ripa de pinus para painel",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y597.1",
+      "name": "Setas de led para fornecedor",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y612.1",
+      "name": "Sofa chesterfield",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y627.1",
+      "name": "Sofá 4 lugares retrô marrom",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y642.1",
+      "name": "Sofá 5 lugares imperial vermelho",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y657.1",
+      "name": "Sofá chesterfield",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Nome repetido com preços divergentes"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y672.1",
+      "name": "Sofá curvo de vime",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y687.1",
+      "name": "Sofá duplo",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y702.1",
+      "name": "Sofá retrô marrom individual",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y717.1",
+      "name": "Sofá vermelho imperial",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y732.1",
+      "name": "Solitário de vidro",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y747.1",
+      "name": "Solitário de vidro com flores",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y762.1",
+      "name": "Sousplat de espelho",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y777.1",
+      "name": "Sousplat dourado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y792.1",
+      "name": "Sousplat dourado mdf",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p7:y807.1",
+      "name": "Sousplat reposição",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Confirmar se é locação, venda ou reposição"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y42.1",
+      "name": "Sousplat verde, dourado ou prata",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y57.1",
+      "name": "Suporte imita gás hélio",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y72.1",
+      "name": "Suporte imita gás hélio com balão de coração e comum",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y87.1",
+      "name": "Suporte imperial para arranjos de mesa",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y102.1",
+      "name": "Suportes para arranjo de mesa",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y117.1",
+      "name": "Tablado de madeira",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y132.1",
+      "name": "Tampo retangular",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y147.1",
+      "name": "Tampo retangular com pés",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y162.1",
+      "name": "Tampo retangular com toalha",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y177.1",
+      "name": "Tampões 10 lugares",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y192.1",
+      "name": "Tampões 10 lugares com pés",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y207.1",
+      "name": "Tampões de 8 lugares",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y222.1",
+      "name": "Tampões de 8 lugares com pés",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y237.1",
+      "name": "Tampões e toalhas de jacar",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y252.1",
+      "name": "Tampões redondo com pés",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y267.1",
+      "name": "Tapete bege",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y282.1",
+      "name": "Tapete de pelo azul royal",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y297.1",
+      "name": "Tapete de pelo bege",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y312.1",
+      "name": "Tapete de pelo dourado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y327.1",
+      "name": "Tapete de pelo prata",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y342.1",
+      "name": "Tapete de pelo preto",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y357.1",
+      "name": "Tapete de pelo rosa baby",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y372.1",
+      "name": "Tapete de pelo rosa pink",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y387.1",
+      "name": "Tapete de pelo tiffany",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y402.1",
+      "name": "Tapete desenho persa azul escuro",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y417.1",
+      "name": "Tapete desenho persa dourado",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y432.1",
+      "name": "Tapete forração",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y447.1",
+      "name": "Tapete palha redondo",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y462.1",
+      "name": "Tapete para lounge",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y477.1",
+      "name": "Tapete persa médio",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y492.1",
+      "name": "Tapete persa redondo",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y507.1",
+      "name": "Tapete persa xg",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y522.1",
+      "name": "Tapete persa.",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y537.1",
+      "name": "Tapete preto",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y552.1",
+      "name": "Tapete preto 18 m",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y567.1",
+      "name": "Tapete preto túnel",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y582.1",
+      "name": "Tapete redondo de palha",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y597.1",
+      "name": "Tapete verde",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y612.1",
+      "name": "Tapete xadrez",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y627.1",
+      "name": "Tapetes de pelo rosa chá",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y642.1",
+      "name": "Tapetes de pelo vermelho",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y657.1",
+      "name": "Taxa de instalação",
+      "flags": [
+        "Preço de serviço muito baixo: confirmar antes de cobrar"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y672.1",
+      "name": "Taça bico de jaca",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y687.1",
+      "name": "Taça de tecido",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y702.1",
+      "name": "Tecido para painel",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y717.1",
+      "name": "Tecido para taça",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y732.1",
+      "name": "Tela aramada",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y747.1",
+      "name": "Toalhas de jacar",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Nome e preço repetidos; confirmar antes de unificar"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y762.1",
+      "name": "Toalhas de jacar",
+      "flags": [
+        "Confirmar unidade de cobrança",
+        "Nome e preço repetidos; confirmar antes de unificar"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y777.1",
+      "name": "Toalhas de jacar bege",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y792.1",
+      "name": "Toalhas de jacar brancas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p8:y807.1",
+      "name": "Toalhas de jacar dourada",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y42.1",
+      "name": "Toalhas de jacar preta",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y57.1",
+      "name": "Toalhas de jacar pretas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y72.1",
+      "name": "Toalhas de jacar pérola",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y87.1",
+      "name": "Toalhas de jacar rosa",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y102.1",
+      "name": "Toalhas de jacar rose",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y117.1",
+      "name": "Toalhas de jacar tiffany",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y132.1",
+      "name": "Toalhas para buffet",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y147.1",
+      "name": "Toalhas para tampo retangular",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y162.1",
+      "name": "Toalhas redondas simples",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y177.1",
+      "name": "Toras (troncos)",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y192.1",
+      "name": "Torinha de madeira",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y207.1",
+      "name": "Torre castelo",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y222.1",
+      "name": "Torre de muro inglês com folhas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y237.1",
+      "name": "Treliça",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y252.1",
+      "name": "Treliça revestimento",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y267.1",
+      "name": "Trilho de bolinhas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y282.1",
+      "name": "Trio cilindro",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y297.1",
+      "name": "Trio de mesinhas de vime",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y312.1",
+      "name": "Tripé para foto",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y327.1",
+      "name": "Tripé para quadro",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y342.1",
+      "name": "Tulipas de 50cm",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y357.1",
+      "name": "Túnel de flores",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y372.1",
+      "name": "Túnel de tecido preto",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y387.1",
+      "name": "Ursos grandes",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y402.1",
+      "name": "Ursos médios valor",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y462.1",
+      "name": "Varal de filamento",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y477.1",
+      "name": "Vasinhos de flores desidratados",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y492.1",
+      "name": "Vaso cilindros de vidro g",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y507.1",
+      "name": "Vaso cilindros de vidro m",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y522.1",
+      "name": "Vaso com buchinho",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y537.1",
+      "name": "Vaso de espelho",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y552.1",
+      "name": "Vaso de lata",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y567.1",
+      "name": "Vaso de lata grande",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y582.1",
+      "name": "Vaso de lata médio",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y597.1",
+      "name": "Vaso de lata pequeno",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y612.1",
+      "name": "Vaso de perolas",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y627.1",
+      "name": "Vaso de vime rústico",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y642.1",
+      "name": "Vaso dourado",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y657.1",
+      "name": "Vaso dourado com pedrarias",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y672.1",
+      "name": "Vaso imperial",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y687.1",
+      "name": "Vaso pedrarias",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y702.1",
+      "name": "Vaso solitário",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y717.1",
+      "name": "Vaso taça dourado",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y732.1",
+      "name": "Vasos brancos",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y747.1",
+      "name": "Vasos com desidratado",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y762.1",
+      "name": "Vasos de lata",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y777.1",
+      "name": "Vasos de vidro",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y792.1",
+      "name": "Vasos dourados",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p9:y807.1",
+      "name": "Vasos dourados de cristal",
+      "flags": [
+        "Confirmar unidade/quantidade: coluna original mistura estoque e dimensões"
+      ]
+    },
+    {
+      "source_id": "Itens_1786897637163.pdf:p10:y42.1",
+      "name": "Vaso de vidro veneza",
+      "flags": [
+        "Confirmar unidade de cobrança"
+      ]
+    }
+  ]
+}
