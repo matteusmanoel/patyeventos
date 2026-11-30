@@ -1,5 +1,13 @@
-import { useState, type FormEvent } from "react";
-import { Field, Modal } from "./UI";
+import { ImagePlus, Trash2 } from "lucide-react";
+import { uploadProductPhoto, getProductPhotoUrl } from "../storage";
+import { useEffect, useState, type FormEvent } from "react";
+import {
+  Field,
+  Modal,
+  CurrencyInput,
+  DocumentInput,
+  NumericInput,
+} from "./UI";
 import { supabase, readableError } from "../lib";
 import type { Customer, CatalogItem, Category } from "../types";
 interface Props {
@@ -21,6 +29,31 @@ export function RecordModal({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [type, setType] = useState(existing?.kind || "rental");
+  const [phone, setPhone] = useState(existing?.phone || "");
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [photoPath, setPhotoPath] = useState(existing?.photo_path || null);
+  const [preview, setPreview] = useState("");
+  useEffect(() => {
+    if (photo) {
+      const url = URL.createObjectURL(photo);
+      setPreview(url);
+      return () => URL.revokeObjectURL(url);
+    }
+    let alive = true;
+    if (photoPath)
+      void getProductPhotoUrl(photoPath)
+        .then((url) => {
+          if (alive) setPreview(url);
+        })
+        .catch(() => {
+          if (alive) setPreview("");
+        });
+    else setPreview("");
+    return () => {
+      alive = false;
+    };
+  }, [photo, photoPath]);
+
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
@@ -28,7 +61,7 @@ export function RecordModal({
     const f = new FormData(e.currentTarget);
     const text = (key: string) => String(f.get(key) || "").trim();
     const payload: Record<string, unknown> = {
-      name: text("name"),
+      name: customer ? text("name") : text("name").toUpperCase(),
       active: f.get("active") === "on",
     };
     if (record) payload.id = record.id;
@@ -92,6 +125,10 @@ export function RecordModal({
         )
       )
         return;
+      if (!customer)
+        payload.photo_path = photo
+          ? await uploadProductPhoto(photo)
+          : photoPath;
       const { data, error: saveError } = await supabase
         .from(customer ? "customers" : "catalog_items")
         .upsert(payload)
@@ -110,17 +147,30 @@ export function RecordModal({
       title={`${record ? "Editar" : "Cadastrar"} ${customer ? "cliente" : "item"}`}
       onClose={onClose}
     >
-      <form onSubmit={submit}>
+      <form className="modal-form" onSubmit={submit}>
+        <div className="modal-body">
         <Field label="Nome">
-          <input name="name" required autoFocus defaultValue={existing?.name} />
+          <input
+            name="name"
+            required
+            autoFocus
+            defaultValue={existing?.name}
+            onChange={(e) => {
+              if (!customer) {
+                const caret = e.currentTarget.selectionStart;
+                e.currentTarget.value = e.currentTarget.value.toUpperCase();
+                if (caret !== null)
+                  e.currentTarget.setSelectionRange(caret, caret);
+              }
+            }}
+          />
         </Field>
         {customer ? (
           <>
             <div className="form-grid">
               <Field label="CPF / CNPJ">
-                <input
+                <DocumentInput
                   name="tax_id"
-                  inputMode="numeric"
                   defaultValue={existing?.tax_id || ""}
                 />
               </Field>
@@ -128,7 +178,8 @@ export function RecordModal({
                 <input
                   name="phone"
                   type="tel"
-                  defaultValue={existing?.phone || ""}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                 />
               </Field>
             </div>
@@ -142,6 +193,58 @@ export function RecordModal({
           </>
         ) : (
           <>
+            <div className="product-photo-field">
+              <div className="product-photo-slot">
+                {preview ? (
+                  <img
+                    src={preview}
+                    alt="Foto do item"
+                    className="product-photo-preview"
+                  />
+                ) : (
+                  <ImagePlus size={24} aria-hidden="true" />
+                )}
+              </div>
+              <Field label="Foto do produto" hint="JPG, PNG ou WebP · até 5 MB">
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  aria-label="Foto do produto"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    if (
+                      !["image/jpeg", "image/png", "image/webp"].includes(
+                        file.type,
+                      ) ||
+                      file.size > 5 * 1024 * 1024
+                    ) {
+                      setError(
+                        "Escolha uma imagem JPG, PNG ou WebP de até 5 MB.",
+                      );
+                      e.currentTarget.value = "";
+                      return;
+                    }
+                    setError("");
+                    setPhoto(file);
+                  }}
+                />
+              </Field>
+              {(preview || photoPath) && (
+                <button
+                  type="button"
+                  className="icon-button danger-text"
+                  title="Remover foto"
+                  aria-label="Remover foto"
+                  onClick={() => {
+                    setPhoto(null);
+                    setPhotoPath(null);
+                  }}
+                >
+                  <Trash2 size={18} />
+                </button>
+              )}
+            </div>
             <div className="form-grid">
               <Field label="Tipo">
                 <select
@@ -168,11 +271,10 @@ export function RecordModal({
                 </select>
               </Field>
               <Field label="Unidade de cobrança">
-                <select name="unit" defaultValue={existing?.unit || "unidade"}>
+                <select name="unit" defaultValue={existing?.unit || "un"}>
                   {[
                     ...new Set([
-                      existing?.unit || "unidade",
-                      "unidade",
+                      ...(existing?.unit ? [existing.unit] : []),
                       "un",
                       "m",
                       "m²",
@@ -189,12 +291,9 @@ export function RecordModal({
                 </select>
               </Field>
               <Field label="Preço padrão (R$)">
-                <input
+                <CurrencyInput
                   name="unit_price"
-                  type="number"
                   min="0"
-                  step="0.01"
-                  inputMode="decimal"
                   required
                   defaultValue={Number(existing?.unit_price || 0)}
                 />
@@ -203,9 +302,8 @@ export function RecordModal({
                 label="Quantidade física"
                 hint="Deixe em branco se ainda não foi conferida."
               >
-                <input
+                <NumericInput
                   name="physical_quantity"
-                  type="number"
                   min="0"
                   step="0.001"
                   defaultValue={existing?.physical_quantity ?? ""}
@@ -250,6 +348,7 @@ export function RecordModal({
             {error}
           </p>
         )}
+        </div>
         <div className="modal-actions">
           <button type="button" className="secondary" onClick={onClose}>
             Cancelar

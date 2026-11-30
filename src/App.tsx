@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useState,
+  lazy,
+  Suspense,
+  type FormEvent,
+} from "react";
 import type { Session } from "@supabase/supabase-js";
 import {
   CalendarDays,
@@ -12,7 +19,9 @@ import {
   Download,
   Printer,
   RefreshCw,
-  Menu,
+  LayoutDashboard,
+  FileText,
+  Inbox,
   X,
 } from "lucide-react";
 import {
@@ -22,7 +31,6 @@ import {
   brl,
   dateLabel,
   emptyRental,
-  invoiceBalance,
   normalize,
 } from "./lib";
 import type {
@@ -33,10 +41,103 @@ import type {
   Invoice,
   Company,
 } from "./types";
-import { Empty, Badge, Field } from "./components/UI";
+import {
+  Empty,
+  Badge,
+  Field,
+  DocumentInput,
+  PhoneAction,
+  AdminSkeleton,
+  useProgressiveWindow,
+} from "./components/UI";
 import { RecordModal } from "./components/RecordModal";
 import { RentalEditor } from "./components/RentalEditor";
 import { PrintDocument } from "./documents/PrintDocument";
+const Dashboard = lazy(() =>
+  import("./pages/Dashboard").then((module) => ({ default: module.Dashboard })),
+);
+import { InvoicesPage } from "./pages/InvoicesPage";
+import { SiteRequestsPage } from "./pages/SiteRequestsPage";
+import { getProductPhotoUrl, withProductPhotos } from "./storage";
+
+function ProductPhoto({ path }: { path?: string | null }) {
+  const [url, setUrl] = useState("");
+  useEffect(() => {
+    let active = true;
+    setUrl("");
+    if (path)
+      void getProductPhotoUrl(path)
+        .then((u) => {
+          if (active) setUrl(u);
+        })
+        .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [path]);
+  return url ? (
+    <img src={url} alt="" loading="lazy" decoding="async" />
+  ) : path ? (
+    <span className="skeleton" />
+  ) : (
+    <Package size={22} />
+  );
+}
+function CatalogRows({
+  items,
+  categories,
+  resetKey,
+  onOpen,
+}: {
+  items: CatalogItem[];
+  categories: { id: string; name: string }[];
+  resetKey: string;
+  onOpen: (item: CatalogItem) => void;
+}) {
+  const { count, sentinel } = useProgressiveWindow(items.length, resetKey);
+  const shown = items.slice(0, count);
+  return (
+    <>
+      <div className="catalog-list">
+        {shown.map((item) => (
+          <button
+            key={item.id}
+            className="catalog-row"
+            onClick={() => onOpen(item)}
+          >
+            <div className="catalog-icon">
+              <ProductPhoto path={item.photo_path} />
+            </div>
+            <div className="catalog-details">
+              <strong>{item.name.toLocaleUpperCase("pt-BR")}</strong>
+              <small>
+                {item.code} ·{" "}
+                {categories.find((category) => category.id === item.category_id)
+                  ?.name || "Sem categoria"}{" "}
+                · {item.kind === "service" ? "Serviço" : "Locação"}
+              </small>
+              {item.review_flags?.length ? (
+                <Badge tone="warning">A revisar</Badge>
+              ) : null}
+            </div>
+            <div className="catalog-price">
+              <strong>{brl(item.unit_price)}</strong>
+              <small>
+                por {item.unit} ·{" "}
+                {item.physical_quantity === null
+                  ? "Quantidade não informada"
+                  : `${item.physical_quantity} em estoque`}
+              </small>
+            </div>
+            <ArrowUpRight size={17} />
+          </button>
+        ))}
+        {count < items.length && <div ref={sentinel} className="list-sentinel" />}
+      </div>
+      <p className="list-count">{items.length} itens encontrados</p>
+    </>
+  );
+}
 const empty: DataSet = {
   customers: [],
   categories: [],
@@ -47,6 +148,7 @@ const empty: DataSet = {
   refunds: [],
   audit: [],
   company: { name: "Paty Eventos" },
+  siteRequests: [],
 };
 async function allRows(table: string, selection = "*") {
   if (!supabase) throw new Error("Conexão não configurada.");
@@ -93,7 +195,7 @@ function Login({
         onRecovered();
       } else if (mode === "reset") {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin + "/?recovery=1",
+          redirectTo: window.location.origin + "/admin?recovery=1",
         });
         if (error) throw error;
         setMessage(
@@ -115,27 +217,20 @@ function Login({
   return (
     <main className="login">
       <div className="login-brand">
-        <img
-          src="/brand/paty-eventos-logo-original.png"
-          alt="Logo Paty Eventos"
-        />
+        <img src="/brand/logo-round.png" alt="Logo Paty Eventos" />
         <span className="eyebrow">DECORAÇÃO & LOCAÇÃO</span>
         <h1>
           Detalhes que transformam
           <br />
           momentos.
         </h1>
-        <p>
-          Organize os atendimentos, cuide dos clientes
-          <br />e prepare cada evento com tranquilidade.
-        </p>
+        <p>Decoração e locação, em um só lugar.</p>
       </div>
       <div className="login-card">
         <div className="mobile-brand">
-          <img src="/brand/paty-eventos-logo-original.png" alt="" />
+          <img src="/brand/logo-round.png" alt="" />
           <strong>Paty Eventos</strong>
         </div>
-        <span className="eyebrow">SEU ESPAÇO DE TRABALHO</span>
         <h2>
           {recovery
             ? "Escolha uma nova senha"
@@ -212,9 +307,6 @@ function Login({
             Conexão pendente de configuração pelo administrador.
           </p>
         )}
-        <small className="login-footnote">
-          Acesso exclusivo da gestora · Paty Eventos
-        </small>
       </div>
     </main>
   );
@@ -223,13 +315,16 @@ function SettingsPage({
   data,
   refresh,
   onNotice,
+  invoiceNextNumber,
 }: {
   data: DataSet;
   refresh: () => Promise<void>;
   onNotice: (text: string) => void;
+  invoiceNextNumber: number | null;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [phone, setPhone] = useState(data.company.phone || "");
   async function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
@@ -253,7 +348,7 @@ function SettingsPage({
     setBusy(true);
     setError("");
     try {
-      const backup = await rpc("export_backup");
+      const backup = await withProductPhotos(await rpc("export_backup"));
       const blob = new Blob([JSON.stringify(backup, null, 2)], {
         type: "application/json",
       });
@@ -266,6 +361,21 @@ function SettingsPage({
       onNotice("Backup exportado. Guarde o arquivo em um local seguro.");
     } catch (e) {
       setError(readableError(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function saveCounter(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      const next = Number(new FormData(e.currentTarget).get("next_number"));
+      await rpc("set_invoice_next_number", { p_next_number: next });
+      await refresh();
+      onNotice("Próximo número da fatura atualizado.");
+    } catch (reason) {
+      setError(readableError(reason));
     } finally {
       setBusy(false);
     }
@@ -296,27 +406,49 @@ function SettingsPage({
     <>
       <div className="page-heading">
         <div>
-          <span className="eyebrow">DO SEU JEITO</span>
           <h1>Configurações</h1>
-          <p>Os dados que acompanham cada atendimento.</p>
         </div>
       </div>
       <div className="settings-layout">
         <section className="panel">
           <h2>Dados da empresa</h2>
+          <div className="catalog-share">
+            <p>
+              Link do catálogo
+              <strong>{`${window.location.origin}/`}</strong>
+            </p>
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => {
+                void navigator.clipboard
+                  .writeText(`${window.location.origin}/`)
+                  .then(() => onNotice("Link do catálogo copiado."))
+                  .catch(() =>
+                    setError("Não foi possível copiar o link do catálogo."),
+                  );
+              }}
+            >
+              Copiar link do catálogo
+            </button>
+          </div>
           <form onSubmit={save}>
             <Field label="Nome / razão social">
               <input name="name" required defaultValue={data.company.name} />
             </Field>
             <div className="form-grid">
               <Field label="CPF / CNPJ">
-                <input name="tax_id" defaultValue={data.company.tax_id || ""} />
+                <DocumentInput
+                  name="tax_id"
+                  defaultValue={data.company.tax_id || ""}
+                />
               </Field>
               <Field label="Telefone">
                 <input
                   name="phone"
                   type="tel"
-                  defaultValue={data.company.phone || ""}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                 />
               </Field>
             </div>
@@ -344,7 +476,7 @@ function SettingsPage({
             </Field>
             <Field
               label="Condições comerciais padrão"
-              hint="Revise a sugestão. O texto pode ser ajustado em cada locação."
+              hint="Entra nas locações novas e nos documentos impressos."
             >
               <textarea
                 name="terms"
@@ -355,20 +487,36 @@ function SettingsPage({
             <input
               name="logo_url"
               type="hidden"
-              value="/brand/paty-eventos-logo-original.png"
+              value="/brand/logo-round.png"
             />
-            <button disabled={busy}>
+            <button className="full" disabled={busy}>
               {busy ? "Salvando…" : "Salvar configurações"}
+            </button>
+          </form>
+          <form onSubmit={(e) => void saveCounter(e)}>
+            <Field
+              label="Próxima fatura"
+              hint="Se a última fatura de papel foi 120, informe 121. A próxima emissão usa este número."
+            >
+              <input
+                name="next_number"
+                type="number"
+                min={1}
+                step={1}
+                required
+                key={invoiceNextNumber ?? "empty"}
+                defaultValue={invoiceNextNumber ?? ""}
+              />
+            </Field>
+            <button className="secondary full" disabled={busy} type="submit">
+              Atualizar numeração
             </button>
           </form>
         </section>
         <div>
           <section className="panel">
             <h2>Backup manual</h2>
-            <p>
-              Exporte os dados semanalmente e antes de mudanças importantes. O
-              arquivo inclui os documentos e o histórico financeiro.
-            </p>
+            <p>Exporte semanalmente e antes de alterações importantes.</p>
             <button
               disabled={busy}
               className="secondary full"
@@ -376,10 +524,7 @@ function SettingsPage({
             >
               <Download size={17} /> Exportar dados completos
             </button>
-            <p className="hint">
-              A restauração é feita pelo administrador. Senhas e credenciais não
-              fazem parte do backup.
-            </p>
+            <p className="hint">Restauração pelo administrador.</p>
           </section>
           <section className="panel">
             <h2>Categorias do catálogo</h2>
@@ -402,7 +547,7 @@ function SettingsPage({
               <Field label="Nome da categoria">
                 <input name="category" required />
               </Field>
-              <button className="secondary" disabled={busy}>
+              <button className="secondary full" disabled={busy}>
                 Salvar categoria
               </button>
             </form>
@@ -426,18 +571,29 @@ export default function App() {
   const [authorized, setAuthorized] = useState(false);
   const [data, setData] = useState<DataSet>(empty);
   const [page, setPage] = useState<
-    "rentals" | "customers" | "catalog" | "settings"
-  >("rentals");
+    | "dashboard"
+    | "invoices"
+    | "rentals"
+    | "requests"
+    | "customers"
+    | "catalog"
+    | "settings"
+  >("dashboard");
+  const [invoiceRentalId, setInvoiceRentalId] = useState<string | undefined>();
+  const [invoicePreset, setInvoicePreset] = useState("all");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [filter, setFilter] = useState("active");
   const [loading, setLoading] = useState(false);
+  const [booted, setBooted] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [rental, setRental] = useState<Rental | null>(null);
   const [dirty, setDirty] = useState(false);
-  const [mobile, setMobile] = useState(false);
   const [counterConfigured, setCounterConfigured] = useState(true);
+  const [invoiceNextNumber, setInvoiceNextNumber] = useState<number | null>(
+    null,
+  );
   const [record, setRecord] = useState<{
     kind: "customer" | "item";
     record?: Customer | CatalogItem;
@@ -460,6 +616,8 @@ export default function App() {
         invoices,
         payments,
         refunds,
+        siteRequests,
+        siteRequestLines,
         audit,
         company,
         counter,
@@ -471,6 +629,8 @@ export default function App() {
         allRows("invoices"),
         allRows("payment_entries"),
         allRows("refunds"),
+        allRows("site_requests"),
+        allRows("site_request_lines"),
         supabase
           .from("audit_events")
           .select("*")
@@ -499,14 +659,26 @@ export default function App() {
         invoices,
         payments,
         refunds,
+        siteRequests: (siteRequests as { id: string }[]).map((request) => ({
+          ...request,
+          lines: (siteRequestLines as { request_id: string; position?: number }[])
+            .filter((line) => line.request_id === request.id)
+            .sort((a, b) => (a.position || 0) - (b.position || 0)),
+        })),
         audit: (audit.data || []).map((a) => ({ ...a, action: a.operation })),
         company: company.data || empty.company,
       } as unknown as DataSet);
       setCounterConfigured(!!counter.data?.next_number);
+      setInvoiceNextNumber(
+        counter.data?.next_number == null
+          ? null
+          : Number(counter.data.next_number),
+      );
     } catch (e) {
       setError(readableError(e));
     } finally {
       setLoading(false);
+      setBooted(true);
     }
   }, []);
   useEffect(() => {
@@ -530,6 +702,7 @@ export default function App() {
     let alive = true;
     if (!session) {
       setAuthorized(false);
+      setBooted(false);
       setData(empty);
       return;
     }
@@ -554,6 +727,14 @@ export default function App() {
       alive = false;
     };
   }, [session?.user.id, refresh]);
+  useEffect(() => {
+    if (!authorized) return;
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void refresh();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [authorized, refresh]);
   function navigate(next: typeof page) {
     if (
       dirty &&
@@ -564,9 +745,34 @@ export default function App() {
     setRental(null);
     setSearch("");
     setFilter("active");
+    setInvoicePreset("all");
+    setInvoiceRentalId(undefined);
     setPage(next);
-    setMobile(false);
     setNotice("");
+  }
+  function leaveEditor(next: typeof page) {
+    if (
+      dirty &&
+      !window.confirm("Há alterações não salvas. Deseja sair e descartá-las?")
+    )
+      return false;
+    setDirty(false);
+    setRental(null);
+    setSearch("");
+    setNotice("");
+    setPage(next);
+    return true;
+  }
+  function openDrafts() {
+    if (!leaveEditor("rentals")) return;
+    setFilter("draft");
+    setInvoicePreset("all");
+  }
+  function openReceivables() {
+    if (!leaveEditor("invoices")) return;
+    setFilter("active");
+    setInvoiceRentalId(undefined);
+    setInvoicePreset("open");
   }
   function back() {
     if (
@@ -578,20 +784,22 @@ export default function App() {
     setDirty(false);
   }
   const dirtyCallback = useCallback((value: boolean) => setDirty(value), []);
-  if (authLoading)
-    return <div className="initial-loading">Preparando seu espaço…</div>;
+  if (authLoading) return <AdminSkeleton fullscreen />;
   if (!session || recovery)
     return <Login recovery={recovery} onRecovered={() => setRecovery(false)} />;
   const nav = [
+    { id: "dashboard", label: "Dashboard", Icon: LayoutDashboard },
+    { id: "invoices", label: "Faturas", Icon: FileText },
     { id: "rentals", label: "Locações", Icon: CalendarDays },
+    { id: "requests", label: "Pedidos do site", Icon: Inbox },
     { id: "customers", label: "Clientes", Icon: Users },
     { id: "catalog", label: "Catálogo", Icon: Package },
     { id: "settings", label: "Configurações", Icon: Settings },
   ] as const;
+  const newRequests = data.siteRequests.filter(
+    (request) => request.status === "novo",
+  ).length;
   const q = normalize(search);
-  const unpaid = data.invoices.filter(
-    (i) => i.status === "issued" && invoiceBalance(data, i.id) > 0,
-  );
   const recent = [...data.rentals].sort((a, b) =>
     (b.created_at || "").localeCompare(a.created_at || ""),
   );
@@ -617,23 +825,26 @@ export default function App() {
     (i) =>
       normalize(`${i.name} ${i.code} ${i.original_name || ""}`).includes(q) &&
       (!category || i.category_id === category) &&
-      (filter === "all" || filter === "review"
-        ? filter !== "review" || (i.review_flags?.length || 0) > 0
-        : i.active),
+      (filter === "photo"
+        ? !i.photo_path
+        : filter === "all" || filter === "review"
+          ? filter !== "review" || (i.review_flags?.length || 0) > 0
+          : i.active),
   );
+  const awaitingData = !booted;
   return (
     <>
       <div className="app-shell" inert={!!print}>
-        <aside className={`sidebar ${mobile ? "mobile-open" : ""}`}>
+        <aside className="sidebar">
           <a
             className="brand"
             href="#"
             onClick={(e) => {
               e.preventDefault();
-              navigate("rentals");
+              navigate("dashboard");
             }}
           >
-            <img src="/brand/paty-eventos-logo-original.png" alt="" />
+            <img src="/brand/logo-round.png" alt="" />
             <span>
               Paty Eventos<small>GESTÃO DE LOCAÇÕES</small>
             </span>
@@ -647,7 +858,10 @@ export default function App() {
                 onClick={() => navigate(id)}
               >
                 <Icon size={19} />
-                {label}
+                <span className="nav-label">{label}</span>
+                {id === "requests" && newRequests > 0 && (
+                  <span className="nav-count">{newRequests}</span>
+                )}
                 {page === id && <span className="nav-dot" />}
               </button>
             ))}
@@ -671,15 +885,23 @@ export default function App() {
             </button>
           </div>
         </aside>
+        <nav className="bottom-nav" aria-label="Navegação principal">
+          {nav.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              className={page === id ? "nav-item active" : "nav-item"}
+              onClick={() => navigate(id)}
+            >
+              <Icon size={18} />
+              <span className="nav-label">{label}</span>
+              {id === "requests" && newRequests > 0 && (
+                <span className="nav-count">{newRequests}</span>
+              )}
+            </button>
+          ))}
+        </nav>
         <div className="workspace">
           <header className="topbar">
-            <button
-              className="icon-button mobile-menu"
-              aria-label={mobile ? "Fechar menu" : "Abrir menu"}
-              onClick={() => setMobile(!mobile)}
-            >
-              {mobile ? <X /> : <Menu />}
-            </button>
             <span>{nav.find((n) => n.id === page)?.label}</span>
             <div>
               <span className="connection">
@@ -692,6 +914,17 @@ export default function App() {
                 onClick={() => void refresh()}
               >
                 <RefreshCw size={16} className={loading ? "spinning" : ""} />
+              </button>
+              <button
+                className="icon-button topbar-logout"
+                aria-label="Sair"
+                onClick={() => {
+                  if (dirty && !window.confirm("Descartar alterações e sair?"))
+                    return;
+                  void supabase?.auth.signOut();
+                }}
+              >
+                <LogOut size={17} />
               </button>
             </div>
           </header>
@@ -723,7 +956,9 @@ export default function App() {
                     preparar os cadastros e orçamentos.
                   </div>
                 )}
-                {rental ? (
+                {awaitingData ? (
+                  <AdminSkeleton />
+                ) : rental ? (
                   <RentalEditor
                     key={rental.id || "new"}
                     initial={rental}
@@ -732,41 +967,75 @@ export default function App() {
                     onBack={back}
                     onDirty={dirtyCallback}
                     counterConfigured={counterConfigured}
+                    onInvoices={(id?: string) => {
+                      setInvoiceRentalId(id);
+                      setInvoicePreset("all");
+                      setDirty(false);
+                      setRental(null);
+                      setPage("invoices");
+                      setNotice("");
+                    }}
                     onPrint={(kind, rental, invoice) =>
                       setPrint({ kind, rental, invoice })
                     }
+                  />
+                ) : page === "dashboard" ? (
+                  <Suspense fallback={<AdminSkeleton />}>
+                    <Dashboard
+                      data={data}
+                      onNew={() => {
+                        setPage("rentals");
+                        setRental(emptyRental(data.company.terms || ""));
+                      }}
+                      onInvoices={() => {
+                        setInvoiceRentalId(undefined);
+                        navigate("invoices");
+                      }}
+                      onOpenRequests={() => navigate("requests")}
+                      onOpenReceivables={openReceivables}
+                      onOpenDrafts={openDrafts}
+                    />
+                  </Suspense>
+                ) : page === "invoices" ? (
+                  <InvoicesPage
+                    data={data}
+                    refresh={refresh}
+                    counterConfigured={counterConfigured}
+                    initialRentalId={invoiceRentalId}
+                    preset={invoicePreset}
+                    onOpenSettings={() => navigate("settings")}
+                    onPrint={(rental, invoice) =>
+                      setPrint({ kind: "invoice", rental, invoice })
+                    }
+                  />
+                ) : page === "requests" ? (
+                  <SiteRequestsPage
+                    data={data}
+                    refresh={refresh}
+                    onOpenRental={(next) => {
+                      setDirty(false);
+                      setRental(next);
+                      setNotice("");
+                    }}
                   />
                 ) : page === "settings" ? (
                   <SettingsPage
                     data={data}
                     refresh={refresh}
                     onNotice={setNotice}
+                    invoiceNextNumber={invoiceNextNumber}
                   />
                 ) : (
                   <>
                     <div className="page-heading">
                       <div>
-                        <span className="eyebrow">
-                          {page === "rentals"
-                            ? "CADA EVENTO, BEM CUIDADO"
-                            : page === "customers"
-                              ? "RELACIONAMENTOS QUE IMPORTAM"
-                              : "TUDO PARA O PRÓXIMO EVENTO"}
-                        </span>
                         <h1>
                           {page === "rentals"
-                            ? "Suas locações"
+                            ? "Locações"
                             : page === "customers"
                               ? "Clientes"
-                              : "Catálogo de itens"}
+                              : "Catálogo"}
                         </h1>
-                        <p>
-                          {page === "rentals"
-                            ? "Do primeiro orçamento ao último detalhe."
-                            : page === "customers"
-                              ? "Encontre seus clientes e mantenha os dados em dia."
-                              : "Itens e serviços prontos para selecionar nas locações."}
-                        </p>
                       </div>
                       <button
                         onClick={() =>
@@ -786,43 +1055,6 @@ export default function App() {
                             : "Novo item"}
                       </button>
                     </div>
-                    {page === "rentals" && (
-                      <div className="metrics">
-                        <div>
-                          <span>Locações confirmadas</span>
-                          <strong>
-                            {
-                              data.rentals.filter(
-                                (r) => r.status === "confirmed",
-                              ).length
-                            }
-                          </strong>
-                          <small>Eventos em preparação</small>
-                        </div>
-                        <div>
-                          <span>Cobranças em aberto</span>
-                          <strong>
-                            {brl(
-                              unpaid.reduce(
-                                (s, i) => s + invoiceBalance(data, i.id),
-                                0,
-                              ),
-                            )}
-                          </strong>
-                          <small>{unpaid.length} faturas a receber</small>
-                        </div>
-                        <div>
-                          <span>Rascunhos</span>
-                          <strong>
-                            {
-                              data.rentals.filter((r) => r.status === "draft")
-                                .length
-                            }
-                          </strong>
-                          <small>Orçamentos em andamento</small>
-                        </div>
-                      </div>
-                    )}
                     <section className="panel list-panel">
                       <div className="list-toolbar">
                         <div className="search">
@@ -857,7 +1089,10 @@ export default function App() {
                               <option value="active">Cadastros ativos</option>
                               <option value="all">Todos os cadastros</option>
                               {page === "catalog" && (
-                                <option value="review">A revisar</option>
+                                <>
+                                  <option value="review">A revisar</option>
+                                  <option value="photo">Sem foto</option>
+                                </>
                               )}
                             </>
                           )}
@@ -946,25 +1181,34 @@ export default function App() {
                         matchingCustomers.length ? (
                           <div className="customer-grid">
                             {matchingCustomers.map((c) => (
-                              <button
-                                className="customer-card"
-                                key={c.id}
-                                onClick={() =>
-                                  setRecord({ kind: "customer", record: c })
-                                }
-                              >
-                                <span className="avatar">
-                                  {c.name.charAt(0).toUpperCase()}
+                              <div className="customer-card-wrap" key={c.id}>
+                                <button
+                                  className="customer-card"
+                                  key={c.id}
+                                  onClick={() =>
+                                    setRecord({ kind: "customer", record: c })
+                                  }
+                                >
+                                  <span className="avatar">
+                                    {c.name.charAt(0).toUpperCase()}
+                                  </span>
+                                  <strong>{c.name}</strong>
+                                  <small>
+                                    {c.phone || "Telefone não informado"}
+                                  </small>
+                                  <small>
+                                    {c.tax_id || "CPF/CNPJ pendente"}
+                                  </small>
+                                  <Badge
+                                    tone={c.active ? "success" : "neutral"}
+                                  >
+                                    {c.active ? "Ativo" : "Inativo"}
+                                  </Badge>
+                                </button>
+                                <span className="customer-phone-action">
+                                  <PhoneAction phone={c.phone} />
                                 </span>
-                                <strong>{c.name}</strong>
-                                <small>
-                                  {c.phone || "Telefone não informado"}
-                                </small>
-                                <small>{c.tax_id || "CPF/CNPJ pendente"}</small>
-                                <Badge tone={c.active ? "success" : "neutral"}>
-                                  {c.active ? "Ativo" : "Inativo"}
-                                </Badge>
-                              </button>
+                              </div>
                             ))}
                           </div>
                         ) : (
@@ -974,52 +1218,14 @@ export default function App() {
                           />
                         )
                       ) : matchingCatalog.length ? (
-                        <>
-                          <div className="catalog-list">
-                            {matchingCatalog.map((i) => (
-                              <button
-                                key={i.id}
-                                className="catalog-row"
-                                onClick={() =>
-                                  setRecord({ kind: "item", record: i })
-                                }
-                              >
-                                <div className="catalog-icon">
-                                  <Package size={22} />
-                                </div>
-                                <div className="catalog-details">
-                                  <strong>{i.name}</strong>
-                                  <small>
-                                    {i.code} ·{" "}
-                                    {data.categories.find(
-                                      (c) => c.id === i.category_id,
-                                    )?.name || "Sem categoria"}{" "}
-                                    ·{" "}
-                                    {i.kind === "service"
-                                      ? "Serviço"
-                                      : "Locação"}
-                                  </small>
-                                  {i.review_flags?.length ? (
-                                    <Badge tone="warning">A revisar</Badge>
-                                  ) : null}
-                                </div>
-                                <div className="catalog-price">
-                                  <strong>{brl(i.unit_price)}</strong>
-                                  <small>
-                                    por {i.unit} ·{" "}
-                                    {i.physical_quantity === null
-                                      ? "Quantidade não informada"
-                                      : `${i.physical_quantity} em estoque`}
-                                  </small>
-                                </div>
-                                <ArrowUpRight size={17} />
-                              </button>
-                            ))}
-                          </div>
-                          <p className="list-count">
-                            {matchingCatalog.length} itens encontrados
-                          </p>
-                        </>
+                        <CatalogRows
+                          items={matchingCatalog}
+                          categories={data.categories}
+                          resetKey={`${search}|${category}|${filter}`}
+                          onOpen={(item) =>
+                            setRecord({ kind: "item", record: item })
+                          }
+                        />
                       ) : (
                         <Empty
                           title="Nenhum item encontrado"
@@ -1082,9 +1288,7 @@ export default function App() {
             >
               <X size={17} /> Fechar prévia
             </button>
-            <span>
-              Para salvar PDF, escolha essa opção na impressão do navegador.
-            </span>
+
             <button onClick={() => window.print()}>
               <Printer size={17} /> Imprimir / salvar PDF
             </button>

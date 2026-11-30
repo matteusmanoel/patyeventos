@@ -21,7 +21,7 @@ def normalize(value):
              'beje': 'bege', 'tencionadas': 'tensionadas', 'tripe': 'tripé'}
     for before, after in fixes.items():
         value = re.sub(r'\b' + before + r'\b', after, value)
-    return value[:1].upper() + value[1:]
+    return value.upper()
 
 def classify(value):
     name = key(value)

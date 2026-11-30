@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Field, Modal } from "./UI";
+import { Field, Modal, CurrencyInput } from "./UI";
 import { rpc, readableError, brl, today, invoiceBalance } from "../lib";
 import type { DataSet, Invoice } from "../types";
 export type FinanceAction =
@@ -103,7 +103,8 @@ export function FinanceModal({
   }
   return (
     <Modal title={titles[action]} onClose={onClose}>
-      <form onSubmit={submit}>
+      <form className="modal-form" onSubmit={submit}>
+        <div className="modal-body">
         {invoice && (
           <p className="callout">
             Fatura {String(invoice.number).padStart(5, "0")} ·{" "}
@@ -113,22 +114,13 @@ export function FinanceModal({
           </p>
         )}
         {action === "cancel" && (
-          <p>
-            O número será preservado no histórico. Recebimentos devem ser
-            regularizados antes do cancelamento.
-          </p>
+          <p>Regularize os recebimentos antes de cancelar.</p>
         )}
         {action === "replace" && (
-          <p>
-            A nova fatura terá outro número e receberá os pagamentos da
-            anterior. A fatura anterior será cancelada.
-          </p>
+          <p>A nova fatura recebe os pagamentos. A anterior será cancelada.</p>
         )}
         {action === "cancelRental" && (
-          <p>
-            Regularize as cobranças e devoluções antes de cancelar. O histórico
-            será preservado.
-          </p>
+          <p>Regularize cobranças e devoluções antes de cancelar.</p>
         )}
         {(action === "correct" || action === "transfer") &&
           !positive.length && (
@@ -183,12 +175,9 @@ export function FinanceModal({
                 : "Valor (R$)"
             }
           >
-            <input
+            <CurrencyInput
               name="amount"
               autoFocus
-              type="number"
-              inputMode="decimal"
-              step="0.01"
               min={action === "correct" ? 0 : 0.01}
               max={
                 action === "payment"
@@ -245,6 +234,7 @@ export function FinanceModal({
             {error}
           </p>
         )}
+        </div>
         <div className="modal-actions">
           <button type="button" className="secondary" onClick={onClose}>
             Voltar

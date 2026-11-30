@@ -1,0 +1,190 @@
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.dashboard-card {
+  height: 100%;
+  margin-bottom: 0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+.dashboard-card > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted, #65675f);
+}
+.dashboard-card strong {
+  display: block;
+  flex: 1;
+  font-size: 1.8rem;
+  margin: 18px 0 8px;
+}
+.dashboard-card small {
+  color: var(--muted, #65675f);
+}
+button.dashboard-card-action,
+button.dashboard-card-action:hover {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  font-weight: 400;
+  cursor: pointer;
+}
+button.dashboard-card-action:hover {
+  border-color: var(--gold);
+}
+.dashboard-card .text-button {
+  padding: 0;
+  min-height: 0;
+  justify-content: flex-start;
+}
+.dashboard-requests {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dashboard-requests p {
+  margin: 4px 0 0;
+}
+.dashboard-requests strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+.dashboard-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.dashboard-chart {
+  height: 260px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.invoice-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.invoice-controls .search {
+  flex: 1;
+  min-width: 180px;
+}
+.invoice-controls select {
+  width: auto;
+  min-width: 160px;
+}
+.invoice-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.invoice-table th,
+.invoice-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.invoice-table th {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+.invoice-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.invoice-table th:last-child,
+.invoice-table td:last-child {
+  position: sticky;
+  right: 0;
+  background: #fff;
+  box-shadow: -8px 0 8px -8px rgba(35, 40, 35, 0.18);
+}
+.invoice-empty {
+  color: var(--muted);
+  white-space: normal;
+}
+.invoice-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.invoice-actions button {
+  min-height: 36px;
+  padding: 8px 12px;
+}
+.customer-card-wrap {
+  position: relative;
+}
+.customer-card-wrap .customer-card {
+  width: 100%;
+  height: 100%;
+}
+.customer-phone-action {
+  position: absolute;
+  right: 15px;
+  bottom: 18px;
+}
+.catalog-icon img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+@media (max-width: 1000px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .dashboard-cards {
+    gap: 10px;
+  }
+  .dashboard-card {
+    padding: 16px;
+  }
+  .dashboard-card strong {
+    font-size: 1.35rem;
+  }
+  .dashboard-card > div {
+    font-size: 0.85rem;
+  }
+  .dashboard-requests {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .dashboard-chart {
+    height: 235px;
+  }
+  .invoice-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .invoice-controls select {
+    width: 100%;
+  }
+}

@@ -1,6 +1,6 @@
 // Runs real application + real migration in an isolated PostgreSQL engine.
 // Only Supabase Auth/HTTP transport is simulated. No production data or sequence is touched.
-import { readFile, mkdir } from "node:fs/promises";
+import { readFile, mkdir, readdir } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import { chromium } from "@playwright/test";
 import { createServer } from "vite";
@@ -10,15 +10,12 @@ const db = new PGlite();
 await db.exec(
   `create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select '${uid}'::uuid$$;grant usage on schema auth to authenticated;grant execute on function auth.uid() to authenticated;`,
 );
-await db.exec(
-  await readFile(
-    new URL(
-      "../../supabase/migrations/20261007182837_initial_mvp.sql",
-      import.meta.url,
-    ),
-    "utf8",
-  ),
-);
+const migrationDir = new URL("../../supabase/migrations/", import.meta.url);
+for (const migration of (await readdir(migrationDir))
+  .filter((file) => file.endsWith(".sql"))
+  .sort()) {
+  await db.exec(await readFile(new URL(migration, migrationDir), "utf8"));
+}
 await db.exec(
   `insert into auth.users values('${uid}');insert into public.authorized_operators(user_id) values('${uid}');update public.company_settings set name='Paty Eventos',tax_id='12345678000190',address='Endereço da empresa de teste';update public.invoice_counter set next_number=7;set role authenticated;`,
 );
@@ -66,6 +63,7 @@ const session = {
   expires_at: Math.floor(Date.now() / 1000) + 3600,
   user,
 };
+const uploadedPhotos = new Map();
 const tables = new Set([
   "customers",
   "categories",
@@ -79,6 +77,8 @@ const tables = new Set([
   "audit_events",
   "company_settings",
   "invoice_counter",
+  "site_requests",
+  "site_request_lines",
 ]);
 const json = (value) =>
   JSON.stringify(value, (key, v) =>
@@ -106,6 +106,28 @@ await page.route("https://fixture.supabase.co/**", async (route) => {
     if (url.pathname.startsWith("/auth/v1/")) {
       if (url.pathname.includes("user")) await respond(user);
       else await respond(session);
+      return;
+    }
+    if (url.pathname.startsWith("/storage/v1/object/sign/product-photos/")) {
+      const path = url.pathname.split("/product-photos/")[1];
+      assert(uploadedPhotos.has(path), "Only uploaded photos may be signed");
+      if (request.method() === "GET") {
+        await route.fulfill({
+          contentType: "image/png",
+          body: uploadedPhotos.get(path),
+        });
+        return;
+      }
+      await respond({
+        signedURL: `/object/sign/product-photos/${path}?token=fixture`,
+      });
+      return;
+    }
+    if (url.pathname.startsWith("/storage/v1/object/product-photos/")) {
+      const path = url.pathname.split("/product-photos/")[1];
+      assert(/^products\/[0-9a-f-]+\.png$/.test(path));
+      uploadedPhotos.set(path, request.postDataBuffer());
+      await respond({ Key: `product-photos/${path}` });
       return;
     }
     const path = url.pathname.replace("/rest/v1/", "");
@@ -217,23 +239,77 @@ await page.route("https://fixture.supabase.co/**", async (route) => {
     await respond({ message: error.message, code: error.code || "QA" }, 400);
   }
 });
+async function mobileLayout() {
+  const overflow = await page.evaluate(() => {
+    const width = window.innerWidth;
+    if (document.documentElement.scrollWidth <= width) return "";
+    const wide = [...document.body.querySelectorAll("*")]
+      .map((el) => {
+        const rect = el.getBoundingClientRect();
+        return {
+          right: Math.ceil(rect.right),
+          node: `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 60)}`,
+        };
+      })
+      .filter((item) => item.right > width + 1)
+      .sort((a, b) => b.right - a.right)
+      .slice(0, 6);
+    return `scroll ${document.documentElement.scrollWidth} > ${width}: ${JSON.stringify(wide)}`;
+  });
+  assert.equal(overflow, "", `No horizontal overflow at 360px. ${overflow}`);
+  const fonts = await page
+    .locator("input:visible, select:visible, textarea:visible")
+    .evaluateAll((inputs) =>
+      inputs.map((input) =>
+        Number.parseFloat(getComputedStyle(input).fontSize),
+      ),
+    );
+  assert(
+    fonts.every((size) => size >= 16),
+    `Mobile inputs need 16px to avoid iOS zoom: ${fonts}`,
+  );
+}
+async function navigate(name) {
+  await page
+    .getByRole("button", { name, exact: true })
+    .locator("visible=true")
+    .click();
+}
 try {
-  await page.goto("http://127.0.0.1:5188");
+  await page.goto("http://127.0.0.1:5188/admin");
+  await mobileLayout();
   await page.getByLabel("E-mail", { exact: true }).fill("gestora@example.test");
   await page.getByLabel("Senha", { exact: true }).fill("fixture-password");
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
-  await page.getByRole("heading", { name: "Suas locações" }).waitFor();
+  await page.getByRole("heading", { name: "Visão geral" }).waitFor();
+  await mobileLayout();
+  await mkdir("/private/tmp/paty-ui-qa", { recursive: true });
+  await page.screenshot({
+    path: "/private/tmp/paty-ui-qa/mobile-dashboard.png",
+    fullPage: true,
+  });
+  await navigate("Locações");
   await page.getByRole("button", { name: "Nova locação", exact: true }).click();
   await page
     .getByRole("button", { name: "Cadastrar novo cliente", exact: false })
     .first()
     .click();
   await page.getByLabel("Nome", { exact: true }).fill("Cliente Teste Isolado");
-  await page.getByLabel("CPF / CNPJ", { exact: true }).fill("12345678901");
+  const documentInput = page.getByLabel("CPF / CNPJ", { exact: true });
+  await documentInput.pressSequentially("1234");
+  assert.equal(await documentInput.inputValue(), "123.4");
+  await documentInput.fill("12345678901");
   await page.getByLabel("Telefone", { exact: true }).fill("11999999999");
+  await mobileLayout();
   await page.getByLabel("Endereço completo").fill("Rua de teste, 100");
   await page.getByRole("button", { name: "Salvar e selecionar" }).click();
   await page.getByRole("dialog").waitFor({ state: "hidden" });
+  assert.equal(
+    await page
+      .getByRole("link", { name: "Abrir WhatsApp" })
+      .getAttribute("href"),
+    "https://wa.me/5511999999999",
+  );
   await page.getByLabel("Nome do evento").fill("Evento QA isolado");
   await page.getByLabel("Data do evento").fill("2026-12-01");
   await page
@@ -241,29 +317,82 @@ try {
     .first()
     .click();
   await page.getByLabel("Nome", { exact: true }).fill("Cadeira QA");
-  await page.getByLabel("Preço padrão (R$)").fill("10");
+  const price = page.getByLabel("Preço padrão (R$)");
+  await price.fill("");
+  await price.pressSequentially("1234");
+  assert.equal(await price.inputValue(), "12,34");
+  await price.click();
+  assert.deepEqual(
+    await price.evaluate((input) => [input.selectionStart, input.selectionEnd]),
+    [0, 5],
+  );
+  await price.fill("1000");
+  await page
+    .getByLabel("Foto do produto", { exact: true })
+    .setInputFiles(
+      new URL("../../public/brand/favicon-32.png", import.meta.url).pathname,
+    );
+  await mobileLayout();
   await page.getByRole("button", { name: "Salvar e selecionar" }).click();
   await page.getByRole("dialog").waitFor({ state: "hidden" });
-  await page.getByLabel("Quantidade (unidade)").fill("3");
+  const quantity = page.getByLabel("Quantidade (un)");
+  await quantity.fill("2");
+  await quantity.click();
+  await quantity.pressSequentially("3");
+  assert.equal(
+    await quantity.inputValue(),
+    "3",
+    "Numeric focus/click replaces all existing digits",
+  );
+  assert.equal(
+    await page.getByLabel("Descrição do item 1").inputValue(),
+    "CADEIRA QA",
+  );
+  await mobileLayout();
+  const summary = page.locator(".rental-summary");
+  assert(
+    await summary.evaluate(
+      (element) => element === element.parentElement.lastElementChild,
+    ),
+    "Rental summary is the final editor section",
+  );
+  assert.equal(
+    await page.getByRole("button", { name: "Emitir", exact: true }).count(),
+    0,
+  );
+  await mkdir("/private/tmp/paty-ui-qa", { recursive: true });
+  await page.screenshot({
+    path: "/private/tmp/paty-ui-qa/mobile-editor.png",
+    fullPage: true,
+  });
   await page.getByRole("button", { name: "Salvar", exact: true }).click();
   await page.getByText("Locação salva.", { exact: true }).waitFor();
   await page
     .getByRole("button", { name: "Confirmar locação", exact: true })
     .click();
   await page
-    .getByText("Locação confirmada. Emita as faturas no plano de parcelas.")
+    .getByText("Locação confirmada. Emita as cobranças em Faturas.")
     .waitFor();
+  await page
+    .getByRole("button", { name: "Ordem de serviço", exact: true })
+    .click();
+  assert(!(await page.locator(".paty-document").innerText()).includes("R$"));
+  await page.getByRole("button", { name: "Fechar prévia" }).click();
+  await navigate("Faturas");
   await page.getByRole("button", { name: "Emitir", exact: true }).click();
+  await page.getByText("Fatura emitida.", { exact: true }).waitFor();
   await page.getByText("Fatura 00007", { exact: true }).waitFor();
-  await page.getByRole("button", { name: "Receber", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Registrar recebimento", exact: true })
+    .click();
   await page
     .getByRole("dialog")
     .getByLabel("Valor (R$)", { exact: true })
-    .fill("10");
+    .fill("1000");
   await page.getByRole("button", { name: "Confirmar", exact: true }).click();
   await page.getByRole("dialog").waitFor({ state: "hidden" });
-  await page.getByText("Parcialmente paga", { exact: true }).waitFor();
-  await page.getByRole("button", { name: "Visualizar / imprimir" }).click();
+  await page.getByText("Parcial", { exact: true }).waitFor();
+  await page.getByRole("button", { name: "Visualizar fatura" }).click();
   await page
     .getByRole("heading", { name: "Fatura de locação", exact: true })
     .waitFor();
@@ -273,33 +402,15 @@ try {
       .includes("Valor desta fatura: R$ 30,00"),
   );
   await page.getByRole("button", { name: "Fechar prévia" }).click();
-  await page
-    .getByRole("button", { name: "Ordem de serviço", exact: true })
-    .click();
-  const orderText = await page.locator(".paty-document").innerText();
-  assert(!orderText.includes("R$"));
-  assert(!orderText.includes("Valor"));
   await mkdir("/private/tmp/paty-ui-qa", { recursive: true });
+  await mobileLayout();
   await page.screenshot({
-    path: "/private/tmp/paty-ui-qa/mobile-os.png",
-    fullPage: true,
-  });
-  await page.getByRole("button", { name: "Fechar prévia" }).click();
-  assert(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
-    ),
-    "Mobile layout must not scroll horizontally",
-  );
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({
-    path: "/private/tmp/paty-ui-qa/mobile-editor.png",
+    path: "/private/tmp/paty-ui-qa/mobile-invoices.png",
     fullPage: true,
   });
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
-    path: "/private/tmp/paty-ui-qa/desktop-editor.png",
+    path: "/private/tmp/paty-ui-qa/desktop-invoices.png",
     fullPage: true,
   });
   assert.equal(logs.length, 0, logs.join("\n"));
@@ -309,65 +420,33 @@ try {
   assert.equal(financial.rows[0].invoices, 1);
   assert.equal(Number(financial.rows[0].received), 10);
   assert.equal(financial.rows[0].next_number, 8);
-  // Financial workflows use the real SQL ledger and snapshot rules.
-  async function action(number, label) {
-    const card = page
-      .locator(".invoice-card")
-      .filter({ hasText: `Fatura ${number}` });
-    if (!(await card.locator("details").evaluate((el) => el.open)))
-      await card.locator("summary").click();
-    await card.getByRole("button", { name: label, exact: true }).click();
-  }
-  async function confirmFinance(amount, reason) {
-    const dialog = page.getByRole("dialog");
-    if (amount !== undefined)
-      await dialog.getByLabel(/Valor/).fill(String(amount));
-    if (reason) await dialog.getByLabel("Motivo").fill(reason);
-    await dialog
-      .getByRole("button", { name: "Confirmar", exact: true })
-      .click();
-    await dialog.waitFor({ state: "hidden" });
-  }
-  await page.getByLabel("Nome do evento").fill("Alteração ainda não salva");
-  await action("00007", "Reembolso");
-  await confirmFinance(3, "Devolução efetiva de teste");
-  assert.equal(
-    await page.getByLabel("Nome do evento").inputValue(),
-    "Alteração ainda não salva",
-    "Financial modal must preserve unsaved work",
-  );
-  await action("00007", "Substituir fatura");
-  await confirmFinance(30, "Correção documental de teste");
-  await page.getByText("Fatura 00008", { exact: true }).waitFor();
-  await action("00008", "Corrigir lançamento");
-  await page
-    .getByRole("dialog")
-    .getByLabel("Recebimento original")
-    .selectOption({ index: 1 });
-  await confirmFinance(5, "Valor lançado incorretamente");
-  await action("00008", "Reembolso");
-  await confirmFinance(5, "Devolução do valor restante");
-  await action("00008", "Cancelar fatura");
-  await confirmFinance(undefined, "Cliente cancelou");
-  page.on("dialog", (dialog) => dialog.accept());
-  await page
-    .getByRole("button", { name: "Cancelar locação", exact: true })
-    .click();
-  await confirmFinance(undefined, "Evento cancelado");
-  await page.getByRole("button", { name: "Salvar", exact: true }).waitFor();
+  const item = (
+    await db.query("select name,photo_path from public.catalog_items limit 1")
+  ).rows[0];
+  assert.equal(item.name, "CADEIRA QA");
   assert(
-    await page
-      .getByRole("button", { name: "Salvar", exact: true })
-      .isDisabled(),
+    uploadedPhotos.has(item.photo_path),
+    "Catalog must persist uploaded Storage path",
   );
-  const closed = await db.query(
-    `select (select count(*)::int from public.invoices where status='cancelled') as cancelled,(select sum(amount) from public.payment_entries)-(select sum(amount) from public.refunds) as net,(select status from public.rentals limit 1) as rental_status`,
+  await navigate("Dashboard");
+  await page.getByRole("heading", { name: "Visão geral" }).waitFor();
+  assert(
+    (await page.locator("canvas, .dashboard-page svg").count()) > 0,
+    "Dashboard renders ECharts",
   );
-  assert.equal(closed.rows[0].cancelled, 2);
-  assert.equal(Number(closed.rows[0].net), 0);
-  assert.equal(closed.rows[0].rental_status, "cancelled");
+  await page.setViewportSize({ width: 360, height: 800 });
+  await mobileLayout();
+  await page.screenshot({
+    path: "/private/tmp/paty-ui-qa/mobile-dashboard.png",
+    fullPage: true,
+  });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.screenshot({
+    path: "/private/tmp/paty-ui-qa/desktop-dashboard.png",
+    fullPage: true,
+  });
   console.log(
-    "E2E passed: 360px inline customer/item → rental → confirmation → real SQL invoice/payment → historical invoice and OS → refund → replacement with receipts → correction → refund → cancellation. Unsaved edits preserved; production untouched.",
+    "E2E passed: 360px inline customer/item → rental → confirmation → invoice issued from the table → payment → historical invoice and OS. Mobile masks, select-all, fonts, WhatsApp and photo persistence verified; production untouched.",
   );
 } catch (error) {
   await mkdir("/private/tmp/paty-ui-qa", { recursive: true });

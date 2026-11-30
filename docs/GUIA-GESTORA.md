@@ -13,23 +13,26 @@ Acesse https://patyeventos.pages.dev e entre com sua conta. Confira os dados da 
 5. Confira o desconto, total e parcelas. A soma das parcelas deve fechar o total contratado.
 6. Salve o rascunho e visualize o orçamento. Imprima ou escolha salvar como PDF na janela de impressão do navegador.
 7. Após a aprovação do cliente, use **Confirmar locação**. Para emitir fatura, nome, CPF/CNPJ e endereço do cliente precisam estar preenchidos.
-8. Emita a parcela desejada; o número é automático. Cada fatura mostra os itens totais e destaca o valor daquela cobrança.
+8. Abra **Faturas**. As parcelas ainda não emitidas aparecem na tabela, com o botão **Emitir** na própria linha. O número é automático. O PDF lista os itens e mostra somente o valor desta fatura.
 9. Gere a **Ordem de serviço** para a equipe. Ela apresenta itens e informações operacionais, sem preços.
 
-## Recebimentos e correções
+## Recebimentos
+
+Na mesma tabela, cada fatura em aberto pode ser visualizada e recebida.
 
 - **Receber** registra um pagamento efetivamente recebido. Informe valor, data e forma. Pagamentos parciais atualizam o saldo.
-- Se um pagamento cobrir várias faturas, distribua o valor entre elas. Não lance acima do saldo de uma fatura.
-- **Corrigir lançamento** trata erro de digitação e preserva o histórico. Não use essa ação para registrar dinheiro devolvido.
-- **Reembolso** registra somente dinheiro efetivamente devolvido ao cliente.
-- **Substituir fatura** preserva e cancela a anterior, gera novo número e trata os recebimentos na mesma operação.
-- Antes de cancelar uma locação, regularize cobranças, pagamentos e reembolsos. Multa acordada é registrada como serviço; o sistema não calcula multa automaticamente.
+- Não lance acima do saldo de uma fatura. Se um pagamento cobrir várias faturas, distribua o valor entre elas.
+- O cancelamento da locação continua na tela da locação, depois de regularizar cobranças e recebimentos.
 
 ## Catálogo
 
 Os itens do PDF já estão cadastrados e categorizados. Use o filtro **A revisar** para conferir descrições, unidades e divergências. Quantidade não informada significa que o estoque físico ainda precisa ser contado; confirmar uma locação não reserva disponibilidade.
 
 Preços ajustados em uma locação não alteram o preço padrão do catálogo. Para mudar o padrão, edite o cadastro do item.
+
+Na modal de item, use o campo de foto para selecionar um JPG, PNG ou WebP de até 5 MB. A prévia permite conferir a imagem antes de salvar. Os nomes dos itens são sempre apresentados em maiúsculas.
+
+Nos campos de preço, digite os centavos: `1234` vira `12,34`. O CPF/CNPJ é formatado durante a digitação. O botão junto do telefone abre o WhatsApp.
 
 ## Backup
 

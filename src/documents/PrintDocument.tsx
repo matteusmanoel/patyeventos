@@ -94,7 +94,6 @@ export function PrintDocument({
   const total =
     displayedRental.total ??
     Math.round((Number(subtotal) - Number(discount)) * 100) / 100;
-  const installment = historical?.installment;
   return (
     <article className="paty-document" aria-label={title}>
       <header className="doc-header">
@@ -188,7 +187,7 @@ export function PrintDocument({
           {lines.map((line, index) => (
             <tr key={line.id || index}>
               <td>{String(index + 1).padStart(2, "0")}</td>
-              <td>{line.description}</td>
+              <td>{line.description.toLocaleUpperCase('pt-BR')}</td>
               <td>{line.unit}</td>
               <td className="doc-number">{quantity(line.quantity)}</td>
               {!isOrder && (
@@ -203,29 +202,25 @@ export function PrintDocument({
       </table>
       {!isOrder && (
         <section className="doc-totals">
-          <dl>
-            <div>
-              <dt>Subtotal dos itens e serviços</dt>
-              <dd>{brl(subtotal)}</dd>
-            </div>
-            <div>
-              <dt>Desconto</dt>
-              <dd>{brl(discount)}</dd>
-            </div>
-            <div className="doc-total">
-              <dt>Total da locação</dt>
-              <dd>{brl(total)}</dd>
-            </div>
-          </dl>
+          {kind !== "invoice" && (
+            <dl>
+              <div>
+                <dt>Subtotal dos itens e serviços</dt>
+                <dd>{brl(subtotal)}</dd>
+              </div>
+              <div>
+                <dt>Desconto</dt>
+                <dd>{brl(discount)}</dd>
+              </div>
+              <div className="doc-total">
+                <dt>Total da locação</dt>
+                <dd>{brl(total)}</dd>
+              </div>
+            </dl>
+          )}
           {kind === "invoice" && invoice && (
             <div className="doc-charge">
-              <p>
-                {installment
-                  ? `Parcela ${installment.position} de ${installment.count}`
-                  : "Cobrança desta fatura"}
-              </p>
               <strong>Valor desta fatura: {brl(invoice.amount)}</strong>
-              <p>Vencimento: {date(invoice.due_date)}</p>
             </div>
           )}
         </section>

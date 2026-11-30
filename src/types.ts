@@ -16,6 +16,7 @@ export interface CatalogItem {
   id: string;
   code: string;
   name: string;
+  photo_path?: string | null;
   original_name?: string | null;
   kind: "rental" | "service";
   category_id: string | null;
@@ -115,6 +116,7 @@ export interface Refund {
   invoice_id: string;
   amount: Money;
   refund_date?: string;
+  refunded_on?: string;
   reason: string;
 }
 export interface Audit {
@@ -124,6 +126,37 @@ export interface Audit {
   action: string;
   created_at: string;
   details?: unknown;
+}
+export interface SiteRequestLine {
+  id: string;
+  request_id: string;
+  catalog_item_id?: string | null;
+  description: string;
+  unit: string;
+  unit_price: Money;
+  quantity: Money;
+  position?: number;
+}
+export interface SiteRequest {
+  id: string;
+  contact_name: string;
+  phone: string;
+  event_date: string;
+  event_time: string;
+  notes: string;
+  fulfillment: "pickup" | "freight";
+  postal_code: string;
+  street: string;
+  number: string;
+  complement: string;
+  neighborhood: string;
+  city: string;
+  state: string;
+  recipient_name: string;
+  status: "novo" | "orcado" | "dispensado";
+  rental_id?: string | null;
+  created_at?: string;
+  lines: SiteRequestLine[];
 }
 export interface DataSet {
   customers: Customer[];
@@ -135,4 +168,5 @@ export interface DataSet {
   refunds: Refund[];
   audit: Audit[];
   company: Company;
+  siteRequests: SiteRequest[];
 }

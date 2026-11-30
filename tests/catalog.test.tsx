@@ -102,7 +102,7 @@ describe("Catálogo preserva a origem sem assumir estoque", () => {
   });
   it("mantém preços divergentes sinalizados e preço fracionado correto", () => {
     const imperial = catalog.filter(
-      (item) => item.name === "Aparador imperial",
+      (item) => item.name === "APARADOR IMPERIAL",
     );
     expect(imperial.map((item) => item.unit_price).sort()).toEqual([180, 200]);
     expect(
@@ -111,9 +111,9 @@ describe("Catálogo preserva a origem sem assumir estoque", () => {
       ),
     ).toBe(true);
     expect(
-      catalog.find((item) => item.name === "Cadeira dior dourada")?.unit_price,
+      catalog.find((item) => item.name === "CADEIRA DIOR DOURADA")?.unit_price,
     ).toBe(9.5);
-    expect(catalog.find((item) => item.name === "Frete")?.kind).toBe("service");
+    expect(catalog.find((item) => item.name === "FRETE")?.kind).toBe("service");
   });
 });
 
@@ -133,9 +133,31 @@ describe("Documentos históricos e operacionais", () => {
     expect(html).toContain("Casamento original");
     expect(html).not.toContain("modificad");
     expect(html).toContain("00017");
-    expect(html).toContain("Parcela 1 de 3");
-    expect(html).toContain("3.000,00");
+    expect(html).toContain("Valor desta fatura: R$");
     expect(html).toContain("1.000,00");
+    for (const internal of [
+      "Subtotal dos itens e serviços",
+      "Desconto",
+      "Total da locação",
+      "Parcela 1 de 3",
+      "Vencimento",
+    ])
+      expect(html).not.toContain(internal);
+  });
+  it("orçamento mantém o resumo comercial da locação", () => {
+    const html = renderToStaticMarkup(
+      <PrintDocument
+        kind="quote"
+        rental={rental}
+        customer={customer}
+        company={company}
+      />,
+    );
+    expect(html).toContain("Subtotal dos itens e serviços");
+    expect(html).toContain("Desconto");
+    expect(html).toContain("Total da locação");
+    expect(html).not.toContain("Valor desta fatura");
+    expect(html).not.toContain("Vencimento");
   });
   it("OS não inclui sequer HTML oculto dos valores e condições financeiras", () => {
     const html = renderToStaticMarkup(
@@ -157,7 +179,7 @@ describe("Documentos históricos e operacionais", () => {
       "Condição original",
     ])
       expect(html).not.toContain(forbidden);
-    expect(html).toContain("Cadeira dourada");
+    expect(html).toContain("CADEIRA DOURADA");
     expect(html).toContain("Cuidado no transporte");
   });
   it("fatura cancelada mantém valores e mostra marcação explícita", () => {

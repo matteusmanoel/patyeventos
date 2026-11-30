@@ -1,12 +1,26 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Plus, Trash2, FileText, Check, Save } from "lucide-react";
-import { Badge, Empty, Field, Picker } from "./UI";
+import { useEffect, useState } from "react";
+import {
+  ArrowLeft,
+  Trash2,
+  FileText,
+  Check,
+  Save,
+  Pencil,
+  Receipt,
+} from "lucide-react";
+import {
+  Badge,
+  Empty,
+  Field,
+  Picker,
+  CurrencyInput,
+  NumericInput,
+  PhoneAction,
+} from "./UI";
 import { FinanceModal, type FinanceAction } from "./FinanceModal";
 import { RecordModal } from "./RecordModal";
 import {
   brl,
-  dateLabel,
-  emptyRental,
   invoiceBalance,
   readableError,
   rpc,
@@ -26,6 +40,7 @@ import type {
 } from "../types";
 interface Props {
   counterConfigured: boolean;
+  onInvoices: (rentalId: string) => void;
   initial: Rental;
   data: DataSet;
   refresh: () => Promise<void>;
@@ -44,7 +59,7 @@ export function RentalEditor({
   onBack,
   onPrint,
   onDirty,
-  counterConfigured,
+  onInvoices,
 }: Props) {
   const [rental, setRental] = useState<Rental>(() => structuredClone(initial));
   const [dirty, setDirty] = useState(false);
@@ -60,7 +75,6 @@ export function RentalEditor({
     invoice?: Invoice;
   } | null>(null);
   const [split, setSplit] = useState(1);
-  const requests = useRef(new Map<string, string>());
   const customer = data.customers.find((c) => c.id === rental.customer_id);
   const values = totals(rental);
   const invoices = data.invoices
@@ -117,7 +131,7 @@ export function RentalEditor({
         ...rental.rental_lines,
         {
           catalog_item_id: item.id,
-          description: item.name,
+          description: item.name.toUpperCase(),
           kind: item.kind,
           unit: item.unit,
           quantity: 1,
@@ -219,25 +233,6 @@ export function RentalEditor({
       );
     edit({ installments: [...plan, ...fresh.slice(cursor)] });
   }
-  async function issue(index: number) {
-    await run(async () => {
-      const current = dirty ? await saved() : rental;
-      const installment = current.installments[index];
-      if (!installment?.id)
-        throw new Error("Salve o plano de parcelas antes de emitir.");
-      let request = requests.current.get(installment.id);
-      if (!request) {
-        request = crypto.randomUUID();
-        requests.current.set(installment.id, request);
-      }
-      await rpc<Invoice>("issue_invoice", {
-        p_installment_id: installment.id,
-        p_request_id: request,
-      });
-      await refresh();
-      setMessage("Fatura emitida. Você já pode visualizar e imprimir.");
-    });
-  }
   const planTotal =
     rental.installments.reduce(
       (s, i) => s + Math.round(Number(i.amount) * 100),
@@ -289,18 +284,47 @@ export function RentalEditor({
           </Badge>
           {dirty && <span className="dirty">Alterações não salvas</span>}
         </div>
-        <button
-          disabled={busy || locked}
-          onClick={() =>
-            void run(async () => {
-              await saved();
-              setMessage("Locação salva.");
-            })
-          }
-        >
-          <Save size={17} />
-          {busy ? "Salvando…" : "Salvar"}
-        </button>
+        <div className="editor-actions">
+          <button
+            type="button"
+            className="secondary"
+            disabled={busy}
+            onClick={() =>
+              onPrint("quote", {
+                ...rental,
+                subtotal: values.subtotal,
+                discount_amount: values.discount,
+                total: values.total,
+                rental_lines: rental.rental_lines.map((l) => ({
+                  ...l,
+                  line_total: lineAmount(l),
+                })),
+              })
+            }
+          >
+            <FileText size={16} /> Orçamento
+          </button>
+          <button
+            type="button"
+            className="secondary"
+            disabled={rental.status !== "confirmed"}
+            onClick={() => onPrint("order", rental)}
+          >
+            <FileText size={16} /> Ordem de serviço
+          </button>
+          <button
+            disabled={busy || locked}
+            onClick={() =>
+              void run(async () => {
+                await saved();
+                setMessage("Locação salva.");
+              })
+            }
+          >
+            <Save size={17} />
+            {busy ? "Salvando…" : "Salvar"}
+          </button>
+        </div>
       </div>
       {message && (
         <p className="success notice" role="status">
@@ -316,7 +340,6 @@ export function RentalEditor({
         <div className="editor-main">
           <section className="panel">
             <div className="section-heading">
-              <span className="step">01</span>
               <h2>Cliente e evento</h2>
             </div>
             <fieldset disabled={locked} className="form-fieldset">
@@ -333,18 +356,25 @@ export function RentalEditor({
                   <div>
                     <strong>{customer.name}</strong>
                     <small>
-                      {customer.phone || "Telefone não informado"} ·{" "}
+                      {customer.phone && (
+                        <span className="phone-inline">
+                          {customer.phone}
+                          <PhoneAction phone={customer.phone} />
+                        </span>
+                      )}{" "}
                       {customer.tax_id || "CPF/CNPJ pendente"}
                     </small>
                   </div>
                   <button
                     type="button"
-                    className="text-button"
+                    className="icon-button"
+                    aria-label="Editar cliente"
+                    title="Editar cliente"
                     onClick={() =>
                       setRecord({ kind: "customer", record: customer })
                     }
                   >
-                    Completar / editar
+                    <Pencil size={18} />
                   </button>
                 </div>
               )}
@@ -397,7 +427,6 @@ export function RentalEditor({
           </section>
           <section className="panel">
             <div className="section-heading">
-              <span className="step">02</span>
               <h2>Itens e serviços</h2>
               <span className="muted">{rental.rental_lines.length} itens</span>
             </div>
@@ -418,80 +447,70 @@ export function RentalEditor({
             ) : (
               <div className="rental-lines">
                 {rental.rental_lines.map((l, index) => (
-                  <article className="line-card" key={l.id || index}>
-                    <div className="line-title">
-                      <Field label={`Descrição do item ${index + 1}`}>
-                        <input
-                          disabled={locked}
-                          value={l.description}
-                          onChange={(e) =>
-                            line(index, { description: e.target.value })
-                          }
-                        />
-                      </Field>
-                      <button
-                        className="icon-button danger-text"
+                  <article className="line-row" key={l.id || index}>
+                    <Field label={`Descrição do item ${index + 1}`}>
+                      <input
                         disabled={locked}
-                        aria-label={`Remover ${l.description}`}
-                        onClick={() =>
-                          edit({
-                            rental_lines: rental.rental_lines.filter(
-                              (_, i) => i !== index,
-                            ),
+                        value={l.description.toUpperCase()}
+                        onChange={(e) =>
+                          line(index, {
+                            description: e.target.value.toUpperCase(),
                           })
                         }
-                      >
-                        <Trash2 size={17} />
-                      </button>
+                      />
+                    </Field>
+                    <Field label={`Quantidade (${l.unit})`}>
+                      <NumericInput
+                        disabled={locked}
+                        type="number"
+                        min="0.001"
+                        step={
+                          ["unidade", "un", "un.", "pacote"].includes(l.unit)
+                            ? "1"
+                            : "0.001"
+                        }
+                        inputMode="decimal"
+                        value={l.quantity}
+                        onChange={(e) =>
+                          line(index, { quantity: e.target.value })
+                        }
+                      />
+                    </Field>
+                    <Field label="Preço (R$)">
+                      <CurrencyInput
+                        disabled={locked}
+                        min="0"
+                        value={l.unit_price}
+                        onValueChange={(value) =>
+                          line(index, { unit_price: value })
+                        }
+                      />
+                    </Field>
+                    <div className="line-total">
+                      <small>Total</small>
+                      <strong>{brl(lineAmount(l))}</strong>
                     </div>
-                    <div className="line-numbers">
-                      <Field label={`Quantidade (${l.unit})`}>
-                        <input
-                          disabled={locked}
-                          type="number"
-                          min="0.001"
-                          step={
-                            ["unidade", "un", "un.", "pacote"].includes(l.unit)
-                              ? "1"
-                              : "0.001"
-                          }
-                          inputMode="decimal"
-                          value={l.quantity}
-                          onChange={(e) =>
-                            line(index, { quantity: e.target.value })
-                          }
-                        />
-                      </Field>
-                      <Field label="Preço (R$)">
-                        <input
-                          disabled={locked}
-                          type="number"
-                          min="0"
-                          step="0.01"
-                          inputMode="decimal"
-                          value={l.unit_price}
-                          onChange={(e) =>
-                            line(index, { unit_price: e.target.value })
-                          }
-                        />
-                      </Field>
-                      <div className="line-total">
-                        <small>Total do item</small>
-                        <strong>{brl(lineAmount(l))}</strong>
-                      </div>
-                    </div>
+                    <button
+                      className="icon-button danger-text"
+                      disabled={locked}
+                      aria-label={`Remover ${l.description}`}
+                      onClick={() =>
+                        edit({
+                          rental_lines: rental.rental_lines.filter(
+                            (_, i) => i !== index,
+                          ),
+                        })
+                      }
+                    >
+                      <Trash2 size={17} />
+                    </button>
                   </article>
                 ))}
               </div>
             )}
-            <p className="hint">
-              Preços ajustados aqui valem para esta locação. A disponibilidade é
-              conferida manualmente.
-            </p>
           </section>
           <section className="panel">
             <div className="section-heading">
-              <span className="step">03</span>
               <h2>Valores e parcelas</h2>
             </div>
             <div className="form-grid">
@@ -510,19 +529,28 @@ export function RentalEditor({
                 </select>
               </Field>
               <Field label="Desconto">
-                <input
-                  disabled={locked}
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={rental.discount_value}
-                  onChange={(e) => edit({ discount_value: e.target.value })}
-                />
+                {rental.discount_type === "fixed" ? (
+                  <CurrencyInput
+                    disabled={locked}
+                    min="0"
+                    value={rental.discount_value}
+                    onValueChange={(value) => edit({ discount_value: value })}
+                  />
+                ) : (
+                  <NumericInput
+                    disabled={locked}
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    value={rental.discount_value}
+                    onChange={(e) => edit({ discount_value: e.target.value })}
+                  />
+                )}
               </Field>
             </div>
             <div className="split-controls">
               <Field label="Dividir saldo em">
-                <input
+                <NumericInput
                   type="number"
                   min="1"
                   max="36"
@@ -542,16 +570,14 @@ export function RentalEditor({
                 <div className="installment" key={i.id || index}>
                   <span className="installment-index">{index + 1}</span>
                   <Field label="Valor (R$)">
-                    <input
-                      type="number"
+                    <CurrencyInput
                       min="0.01"
-                      step="0.01"
                       disabled={!!invoice || locked}
                       value={i.amount}
-                      onChange={(e) =>
+                      onValueChange={(value) =>
                         edit({
                           installments: rental.installments.map((v, n) =>
-                            n === index ? { ...v, amount: e.target.value } : v,
+                            n === index ? { ...v, amount: value } : v,
                           ),
                         })
                       }
@@ -573,23 +599,7 @@ export function RentalEditor({
                       }
                     />
                   </Field>
-                  {invoice ? (
-                    <Badge tone="success">Emitida</Badge>
-                  ) : (
-                    <button
-                      disabled={
-                        busy ||
-                        locked ||
-                        rental.status !== "confirmed" ||
-                        missing.length > 0 ||
-                        !counterConfigured
-                      }
-                      className="secondary"
-                      onClick={() => void issue(index)}
-                    >
-                      Emitir
-                    </button>
-                  )}
+                  {invoice && <Badge tone="success">Emitida</Badge>}
                   {!invoice && !locked && (
                     <button
                       className="icon-button"
@@ -619,161 +629,9 @@ export function RentalEditor({
               {brl(values.total)}
             </p>
           </section>
-          <section className="panel">
-            <div className="section-heading">
-              <span className="step">04</span>
-              <h2>Observações e documentos</h2>
-            </div>
-            <Field
-              label="Observações operacionais"
-              hint="Estas informações também aparecem na OS."
-            >
-              <textarea
-                rows={3}
-                disabled={locked}
-                value={rental.notes || ""}
-                onChange={(e) => edit({ notes: e.target.value })}
-              />
-            </Field>
-            <Field label="Condições comerciais">
-              <textarea
-                rows={5}
-                disabled={locked}
-                value={rental.terms || ""}
-                onChange={(e) => edit({ terms: e.target.value })}
-              />
-            </Field>
-            <div className="actions">
-              <button
-                className="secondary"
-                disabled={busy}
-                onClick={() =>
-                  onPrint("quote", {
-                    ...rental,
-                    subtotal: values.subtotal,
-                    discount_amount: values.discount,
-                    total: values.total,
-                    rental_lines: rental.rental_lines.map((l) => ({
-                      ...l,
-                      line_total: lineAmount(l),
-                    })),
-                  })
-                }
-              >
-                <FileText size={16} /> Orçamento
-              </button>
-              <button
-                className="secondary"
-                disabled={rental.status !== "confirmed"}
-                onClick={() => onPrint("order", rental)}
-              >
-                <FileText size={16} /> Ordem de serviço
-              </button>
-            </div>
-          </section>
-          {invoices.length > 0 && (
-            <section className="panel">
-              <h2>Faturas e recebimentos</h2>
-              <div className="invoice-list">
-                {invoices.map((i) => {
-                  const balance = invoiceBalance(data, i.id);
-                  return (
-                    <article key={i.id} className="invoice-card">
-                      <div className="invoice-top">
-                        <div>
-                          <strong>
-                            Fatura {String(i.number).padStart(5, "0")}
-                          </strong>
-                          <small>Vencimento {dateLabel(i.due_date)}</small>
-                        </div>
-                        <Badge
-                          tone={
-                            i.status === "cancelled"
-                              ? "danger"
-                              : balance <= 0
-                                ? "success"
-                                : "neutral"
-                          }
-                        >
-                          {i.status === "cancelled"
-                            ? "Cancelada"
-                            : balance <= 0
-                              ? "Paga"
-                              : balance < Number(i.amount)
-                                ? "Parcialmente paga"
-                                : "Em aberto"}
-                        </Badge>
-                      </div>
-                      <div className="invoice-amount">
-                        <strong>{brl(i.amount)}</strong>
-                        <span>Saldo {brl(balance)}</span>
-                      </div>
-                      <div className="actions">
-                        <button
-                          className="secondary"
-                          onClick={() => onPrint("invoice", rental, i)}
-                        >
-                          Visualizar / imprimir
-                        </button>
-                        {i.status === "issued" && (
-                          <>
-                            <button
-                              disabled={balance <= 0}
-                              onClick={() =>
-                                setFinance({ action: "payment", invoice: i })
-                              }
-                            >
-                              Receber
-                            </button>
-                            <details className="more-actions">
-                              <summary>Mais ações</summary>
-                              <div>
-                                {(
-                                  [
-                                    "refund",
-                                    "correct",
-                                    "transfer",
-                                    "replace",
-                                    "cancel",
-                                  ] as FinanceAction[]
-                                ).map((action) => (
-                                  <button
-                                    className="text-button"
-                                    key={action}
-                                    onClick={(event) => {
-                                      event.currentTarget
-                                        .closest("details")
-                                        ?.removeAttribute("open");
-                                      setFinance({ action, invoice: i });
-                                    }}
-                                  >
-                                    {
-                                      {
-                                        refund: "Reembolso",
-                                        correct: "Corrigir lançamento",
-                                        transfer: "Transferir recebimento",
-                                        replace: "Substituir fatura",
-                                        cancel: "Cancelar fatura",
-                                        payment: "Receber",
-                                        cancelRental: "Cancelar locação",
-                                      }[action]
-                                    }
-                                  </button>
-                                ))}
-                              </div>
-                            </details>
-                          </>
-                        )}
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
-          )}
           {rental.id && (
-            <section className="panel">
-              <h2>Histórico</h2>
+            <details className="panel rental-history">
+              <summary>Histórico</summary>
               {data.audit
                 .filter(
                   (a) => a.rental_id === rental.id || a.entity_id === rental.id,
@@ -789,28 +647,7 @@ export function RentalEditor({
                     </time>
                   </div>
                 ))}
-              {data.payments
-                .filter((p) => invoices.some((i) => i.id === p.invoice_id))
-                .map((p) => (
-                  <div className="history" key={p.id}>
-                    <span>
-                      {p.kind === "payment"
-                        ? "Recebimento"
-                        : p.kind?.replace(/_/g, " ")}{" "}
-                      · {p.method}
-                    </span>
-                    <strong>{brl(p.amount)}</strong>
-                  </div>
-                ))}
-              {data.refunds
-                .filter((p) => invoices.some((i) => i.id === p.invoice_id))
-                .map((p) => (
-                  <div className="history" key={p.id}>
-                    <span>Reembolso · {p.reason}</span>
-                    <strong>{brl(p.amount)}</strong>
-                  </div>
-                ))}
-            </section>
+            </details>
           )}
         </div>
         <aside className="rental-summary panel">
@@ -857,6 +694,20 @@ export function RentalEditor({
               </ul>
             </div>
           )}
+          {rental.id && (
+            <button
+              className="secondary full"
+              disabled={busy}
+              onClick={() =>
+                void run(async () => {
+                  const current = dirty ? await saved() : rental;
+                  if (current.id) onInvoices(current.id);
+                })
+              }
+            >
+              <Receipt size={18} /> Ver faturas
+            </button>
+          )}
           {rental.status === "draft" && (
             <button
               className="full"
@@ -870,7 +721,7 @@ export function RentalEditor({
                   setRental({ ...current, ...confirmed, status: "confirmed" });
                   await refresh();
                   setMessage(
-                    "Locação confirmada. Emita as faturas no plano de parcelas.",
+                    "Locação confirmada. Emita as cobranças em Faturas.",
                   );
                 })
               }
@@ -896,9 +747,6 @@ export function RentalEditor({
               Cancelar locação
             </button>
           )}
-          <p className="hint">
-            Confirmar registra a aprovação do orçamento. Não reserva estoque.
-          </p>
         </aside>
       </div>
       {record && (

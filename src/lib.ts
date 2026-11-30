@@ -22,6 +22,9 @@ export const today = () =>
     month: "2-digit",
     day: "2-digit",
   }).format(new Date());
+export function requestCode(id: string) {
+  return id.replace(/-/g, "").slice(0, 8).toUpperCase();
+}
 export const normalize = (value: string) =>
   value
     .normalize("NFD")
@@ -157,4 +160,127 @@ export function eventTimestamp(value: string | null): string | null {
       ? value
       : value + "-03:00",
   ).toISOString();
+}
+
+export function maskDocument(value: string): string {
+  const digits = value.replace(/\D/g, "").slice(0, 14);
+  if (digits.length <= 11)
+    return digits
+      .replace(/^(\d{3})(\d)/, "$1.$2")
+      .replace(/^(\d{3}\.\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{3}\.\d{3}\.\d{3})(\d)/, "$1-$2");
+  return digits
+    .replace(/^(\d{2})(\d)/, "$1.$2")
+    .replace(/^(\d{2}\.\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{2}\.\d{3}\.\d{3})(\d)/, "$1/$2")
+    .replace(/(\/\d{4})(\d)/, "$1-$2");
+}
+export function formatCurrencyInput(value: string): string {
+  return Number(value || 0).toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+export function parseCurrencyInput(value: string): string {
+  const digits = value.replace(/\D/g, "");
+  return digits ? (Number(digits) / 100).toFixed(2) : "";
+}
+export function whatsappUrl(phone?: string | null): string | null {
+  let digits = (phone || "").replace(/\D/g, "");
+  if (digits.length === 10 || digits.length === 11) digits = `55${digits}`;
+  if (!/^55\d{10,11}$/.test(digits)) return null;
+  return `https://wa.me/${digits}`;
+}
+export function maskPhone(value: string): string {
+  const digits = value.replace(/\D/g, "").slice(0, 11);
+  if (digits.length <= 10)
+    return digits
+      .replace(/^(\d{2})(\d)/, "($1) $2")
+      .replace(/(\d{4})(\d)/, "$1-$2");
+  return digits
+    .replace(/^(\d{2})(\d)/, "($1) $2")
+    .replace(/(\d{5})(\d)/, "$1-$2");
+}
+export function phoneDigits(value: string): string {
+  let digits = (value || "").replace(/\D/g, "");
+  if (/^55\d{10,11}$/.test(digits)) digits = digits.slice(2);
+  return digits.slice(0, 11);
+}
+export function formatQuantity(value: Money): string {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "0";
+  if (Number.isInteger(number)) return String(number);
+  return number.toLocaleString("pt-BR", { maximumFractionDigits: 3 });
+}
+export function deliveryAddress(parts: {
+  street?: string;
+  number?: string;
+  complement?: string;
+  neighborhood?: string;
+  city?: string;
+  state?: string;
+  postal_code?: string;
+}): string {
+  return [
+    parts.street,
+    parts.number,
+    parts.complement,
+    parts.neighborhood,
+    parts.city,
+    parts.state,
+    parts.postal_code,
+  ]
+    .map((part) => (part || "").trim())
+    .filter(Boolean)
+    .join(", ");
+}
+export function formatQuoteMessage(input: {
+  contactName: string;
+  eventDate: string | null;
+  eventTime?: string;
+  fulfillment: "pickup" | "freight";
+  address?: string;
+  lines: { description: string; quantity: Money; unit_price: Money }[];
+  total: number;
+}): string {
+  const when = [dateLabel(input.eventDate), (input.eventTime || "").trim()]
+    .filter((part) => part && part !== "Não informada")
+    .join(" às ");
+  const items = input.lines
+    .map(
+      (line) =>
+        `• ${line.description} × ${formatQuantity(line.quantity)} — ${brl(
+          lineAmount({
+            description: line.description,
+            kind: "rental",
+            unit: "unidade",
+            quantity: line.quantity,
+            unit_price: line.unit_price,
+          }),
+        )}`,
+    )
+    .join("\n");
+  const delivery =
+    input.fulfillment === "freight"
+      ? `Entrega: ${input.address?.trim() || "endereço informado"}`
+      : "Retirada na loja";
+  return [
+    `Olá, ${input.contactName.trim()}! Aqui é a Paty Eventos.`,
+    `Segue o orçamento do seu evento${when ? ` em ${when}` : ""}:`,
+    "",
+    items,
+    "",
+    `Total: ${brl(input.total)}`,
+    delivery,
+    "",
+    "Qualquer ajuste, é só responder por aqui.",
+  ].join("\n");
+}
+export function quoteWhatsappUrl(
+  phone: string | null | undefined,
+  message: string,
+): string | null {
+  const base = whatsappUrl(phone);
+  if (!base) return null;
+  return `${base}?text=${encodeURIComponent(message)}`;
 }

@@ -1,5 +1,23 @@
 # PRD — Paty Eventos
 
+## Revisão de UX — 07/10/2026
+
+Requisitos adicionais solicitados e autorizados para implementação e publicação:
+
+- Evitar zoom automático ao focar campos em celular, com fonte mínima de 16 px, preservando zoom de acessibilidade.
+- Interface mais objetiva, bordas de campos contrastantes e botões de ação largos no mobile.
+- Selecionar todo o conteúdo ao focar ou clicar em campos numéricos.
+- CPF/CNPJ e moeda com máscaras durante a digitação; moeda com entrada de dígitos em centavos (`1234` → `12,34`). Valores persistidos permanecem numéricos.
+- Resumo da locação no final da tela; edição com minibotões Lucide acessíveis.
+- Nomes de itens salvos e exibidos em maiúsculas; documentos históricos mantêm seus snapshots, com apresentação dos itens em maiúsculas.
+- Gestão de emissão, visualização, recebimentos, reembolsos, correção, transferência e cancelamento em uma tela própria de Faturas na sidebar.
+- Dashboard com indicadores reais e gráficos simples ECharts.
+- Ícone WhatsApp junto dos telefones, com URL normalizada incluindo DDI e DDD.
+- Foto principal do produto no cadastro/edição, com prévia, tipos JPG/PNG/WebP e limite de 5 MB. Fotos em bucket privado com autorização explícita da gestora.
+- Exportação do backup inclui os binários das fotos referenciadas; restauração por ferramenta administrativa complementar.
+- OG image, favicons, ícones Apple/Android e manifest gerados a partir da logo fornecida.
+
+
 Status: aprovado pelo usuário em 07/10/2026; implementação multitask autorizada. A entrega está sendo validada conforme os critérios abaixo.
 
 ## Objetivo

@@ -62,6 +62,8 @@ A restauração é uma operação administrativa. Primeiro restaurar em ambiente
 
 O plano gratuito do Supabase pode pausar por baixa atividade; conferir o painel e restaurar o serviço se necessário. Migrar para plano pago apenas com autorização do administrador.
 
+Fotos dos produtos ficam no bucket privado `product-photos`. Backups feitos pela interface incluem as fotos referenciadas em `photo_assets`. Depois de restaurar os dados em um novo projeto, restaure os arquivos com `node --env-file=.env.local scripts/restore-photos.mjs backup.json`, usando `SUPABASE_SECRET_KEY` somente no ambiente administrativo privado. Nunca colocar essa chave em variável `VITE_*`. Backups anteriores à inclusão de fotos não contêm esses binários.
+
 ## Dados e identidade
 
 Os documentos originais permanecem no diretório local como fontes e são ignorados pelo Git. O catálogo normalizado não presume quantidade física quando a coluna original é ambígua. A logo original está em `assets/brand/`; o asset público de exibição em `public/brand/`.
